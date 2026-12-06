@@ -1,0 +1,63 @@
+/* DM Rin: QOL features. Uses the Night City tokens when the theme is on, plain fallbacks otherwise. */
+
+.dmrin-raise {
+  margin-left: 2px;
+  color: var(--nc-cyan, #3ef2ff);
+  cursor: pointer;
+  opacity: 0.55;
+  font-size: 0.9em;
+}
+.dmrin-raise:hover {
+  opacity: 1;
+  text-shadow: 0 0 6px var(--nc-cyan-glow, rgba(62, 242, 255, 0.55));
+}
+
+.dmrin-card-btn {
+  margin-left: 6px;
+  padding: 0 4px;
+  font-family: var(--nc-font-hud, inherit);
+  font-size: 0.8em;
+  letter-spacing: 0.06em;
+  color: var(--nc-yellow, #f3e600);
+  border: 1px solid currentColor;
+  cursor: pointer;
+}
+.dmrin-card-btn:hover {
+  box-shadow: 0 0 8px rgba(243, 230, 0, 0.5);
+}
+
+.dmrin-card .dmrin-card-title {
+  font-family: var(--nc-font-hud, inherit);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nc-cyan, #3ef2ff);
+  border-bottom: 1px solid var(--nc-red-line, rgba(255, 42, 61, 0.45));
+  margin-bottom: 4px;
+}
+.dmrin-card a {
+  color: var(--nc-cyan, #3ef2ff);
+  cursor: pointer;
+}
+
+.dmrin-upkeep {
+  width: 100%;
+  font-size: 0.9em;
+}
+.dmrin-upkeep small {
+  opacity: 0.7;
+}
+.dmrin-upkeep tr.dmrin-short td {
+  color: var(--nc-red-hot, #ff4d5e);
+}
+.dmrin-upkeep-btn {
+  flex: 1 1 100%;
+}
+
+.dmrin-cover-config legend {
+  color: var(--nc-yellow, #f3e600);
+}
+
+.window-header .dmrin-stabilize.dmrin-is-stable {
+  color: #3eff8b;
+  text-shadow: 0 0 6px rgba(62, 255, 139, 0.6);
+}

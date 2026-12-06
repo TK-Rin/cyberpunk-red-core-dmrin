@@ -25,6 +25,7 @@ import registerHandlebarsHelpers from "./modules/system/register-helpers.js";
 import overrideRulerFunctions from "./modules/system/overrides.js";
 import initalizeAPI from "./modules/api/initialize.js";
 import registerDmBank from "./modules/dmbank/index.js";
+import registerDmRin from "./modules/dmrin/index.js";
 
 // System settings
 import registerSystemSettings from "./modules/system/settings.js";
@@ -359,3 +360,4 @@ Hooks.once("ready", async () => {
 
 registerHooks();
 registerDmBank();
+registerDmRin();
