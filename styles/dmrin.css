@@ -49,7 +49,8 @@
 .dmrin-upkeep tr.dmrin-short td {
   color: var(--nc-red-hot, #ff4d5e);
 }
-.dmrin-upkeep-btn {
+.dmrin-upkeep-btn,
+.dmrin-hazard-btn {
   flex: 1 1 100%;
 }
 

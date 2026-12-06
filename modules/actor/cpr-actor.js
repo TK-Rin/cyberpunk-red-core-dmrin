@@ -166,14 +166,18 @@ export default class CPRActor extends Actor {
    * The Active Effects do not have access to their parent at preparation time so we wait until
    * this stage to determine whether they are suppressed or not. Taken from dnd5e character code.
    *
+   * Foundry v14 calls this once per phase ("initial", then "final"); the phase must be
+   * passed on, or core logs a deprecation warning (removed in v16).
+   *
    * @override
+   * @param {string} phase - the Active Effect application phase
    * @returns nothing, just applies effects to the actor
    */
-  applyActiveEffects() {
+  applyActiveEffects(phase) {
     for (const e of this.allApplicableEffects()) {
       e.determineSuppression();
     }
-    return super.applyActiveEffects();
+    return super.applyActiveEffects(phase);
   }
 
   /**
