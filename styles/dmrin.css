@@ -50,7 +50,8 @@
   color: var(--nc-red-hot, #ff4d5e);
 }
 .dmrin-upkeep-btn,
-.dmrin-hazard-btn {
+.dmrin-hazard-btn,
+.dmrin-market-btn {
   flex: 1 1 100%;
 }
 
@@ -61,4 +62,10 @@
 .window-header .dmrin-stabilize.dmrin-is-stable {
   color: #3eff8b;
   text-shadow: 0 0 6px rgba(62, 255, 139, 0.6);
+}
+
+.dmrin-kinds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 12px;
 }

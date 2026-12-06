@@ -9,6 +9,7 @@
 import * as CPRRolls from "../rolls/cpr-rolls.js";
 import CPRChat from "../chat/cpr-chat.js";
 import { SCOPE, FLAG, esc, rinSetting, DialogV2, formObject, postCard, asGM, onRelay } from "./util.js";
+import { antibioticBonus } from "./roles.js";
 
 const DV = { lightlyWounded: 10, seriouslyWounded: 13, mortallyWounded: 15 };
 const WOUND_LABEL = {
@@ -161,14 +162,15 @@ async function applyRest({ actorUuid, days }) {
     return;
   }
   if (!isStabilized(actor)) return;
-  const healed = Math.min(hp.max - hp.value, body * days);
+  const extra = antibioticBonus(actor, days);
+  const healed = Math.min(hp.max - hp.value, body * days + extra);
   const next = hp.value + healed;
   const update = { "system.derivedStats.hp.value": next };
   if (next >= hp.max) update[`flags.${SCOPE()}.${FLAG}.stabilized`] = false;
   await actor.update(update, { dmrinHeal: true });
   postCard(
     `Rest: ${actor.name}`,
-    `<p>${days} day(s) of rest: +<b>${healed} HP</b> (${hp.value} → ${next} / ${hp.max}).${next >= hp.max ? " Fully healed." : ""}</p>`
+    `<p>${days} day(s) of rest${extra ? ` (Antibiotic +${extra})` : ""}: +<b>${healed} HP</b> (${hp.value} → ${next} / ${hp.max}).${next >= hp.max ? " Fully healed." : ""}</p>`
   );
 }
 

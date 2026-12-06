@@ -9,6 +9,8 @@ import registerBlast from "./blast.js";
 import registerCover from "./cover.js";
 import registerUpkeep from "./upkeep.js";
 import registerHazards from "./hazards.js";
+import registerNightMarket from "./nightmarket.js";
+import registerRoles from "./roles.js";
 import { registerRelay, loadStyle } from "./util.js";
 
 export default function registerDmRin() {
@@ -21,4 +23,6 @@ export default function registerDmRin() {
   registerCover();
   registerUpkeep();
   registerHazards();
+  registerNightMarket();
+  registerRoles();
 }
