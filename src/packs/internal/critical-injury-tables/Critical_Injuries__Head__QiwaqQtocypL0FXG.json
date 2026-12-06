@@ -3,14 +3,14 @@
   "description": "",
   "displayRoll": true,
   "formula": "2d6",
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/critical_injuries/head_critical_injury.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/critical_injuries/head_critical_injury.svg",
   "name": "Critical Injuries (Head)",
   "replacement": true,
   "results": [
     {
       "_id": "YtJ6jwE0F5OXIMOa",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/critical_injuries/lost_eye.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/critical_injuries/lost_eye.svg",
       "range": [
         2,
         2
@@ -23,13 +23,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461053,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Lost Eye",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_critical-injuries-head.Item.vysFvuTpuG2aDDIz",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_critical-injuries-head.Item.vysFvuTpuG2aDDIz",
       "description": "",
       "flags": {},
       "_key": "!tables.results!QiwaqQtocypL0FXG.YtJ6jwE0F5OXIMOa"
@@ -37,7 +37,7 @@
     {
       "_id": "WbmtU83pd9dhGCdC",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/critical_injuries/brain_injury.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/critical_injuries/brain_injury.svg",
       "range": [
         3,
         3
@@ -50,13 +50,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461050,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Brain Injury",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_critical-injuries-head.Item.oi3MEn9Y8zdbooNe",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_critical-injuries-head.Item.oi3MEn9Y8zdbooNe",
       "description": "",
       "flags": {},
       "_key": "!tables.results!QiwaqQtocypL0FXG.WbmtU83pd9dhGCdC"
@@ -64,7 +64,7 @@
     {
       "_id": "FcXqYiz6hwIg7kRx",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/critical_injuries/damaged_eye.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/critical_injuries/damaged_eye.svg",
       "range": [
         4,
         4
@@ -77,13 +77,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461052,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Damaged Eye",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_critical-injuries-head.Item.qoegLCfpEOQifeZq",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_critical-injuries-head.Item.qoegLCfpEOQifeZq",
       "description": "",
       "flags": {},
       "_key": "!tables.results!QiwaqQtocypL0FXG.FcXqYiz6hwIg7kRx"
@@ -91,7 +91,7 @@
     {
       "_id": "3s2OYRZT5hkvMrQa",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/critical_injuries/concussion.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/critical_injuries/concussion.svg",
       "range": [
         5,
         5
@@ -104,13 +104,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461051,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Concussion",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_critical-injuries-head.Item.yyVVirrpH1O0DMYB",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_critical-injuries-head.Item.yyVVirrpH1O0DMYB",
       "description": "",
       "flags": {},
       "_key": "!tables.results!QiwaqQtocypL0FXG.3s2OYRZT5hkvMrQa"
@@ -118,7 +118,7 @@
     {
       "_id": "Ft1FYPiSpu2Jzdys",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/critical_injuries/broken_jaw.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/critical_injuries/broken_jaw.svg",
       "range": [
         6,
         6
@@ -131,13 +131,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461050,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Broken Jaw",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_critical-injuries-head.Item.VWmTqmsW6S5v51FO",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_critical-injuries-head.Item.VWmTqmsW6S5v51FO",
       "description": "",
       "flags": {},
       "_key": "!tables.results!QiwaqQtocypL0FXG.Ft1FYPiSpu2Jzdys"
@@ -145,7 +145,7 @@
     {
       "_id": "bYx3Y66nMHXcoq3P",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/critical_injuries/foreign_object_head.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/critical_injuries/foreign_object_head.svg",
       "range": [
         7,
         7
@@ -158,13 +158,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461052,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Foreign Object (H)",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_critical-injuries-head.Item.xfzYp9N5c6jEKiBR",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_critical-injuries-head.Item.xfzYp9N5c6jEKiBR",
       "description": "",
       "flags": {},
       "_key": "!tables.results!QiwaqQtocypL0FXG.bYx3Y66nMHXcoq3P"
@@ -172,7 +172,7 @@
     {
       "_id": "Lz3o6eFK75xOgjU7",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/critical_injuries/whiplash.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/critical_injuries/whiplash.svg",
       "range": [
         8,
         8
@@ -185,13 +185,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461053,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Whiplash",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_critical-injuries-head.Item.e5wyX6r4Tem6bNwQ",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_critical-injuries-head.Item.e5wyX6r4Tem6bNwQ",
       "description": "",
       "flags": {},
       "_key": "!tables.results!QiwaqQtocypL0FXG.Lz3o6eFK75xOgjU7"
@@ -199,7 +199,7 @@
     {
       "_id": "H9esuRsYtSHCwxKy",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/critical_injuries/cracked_skull.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/critical_injuries/cracked_skull.svg",
       "range": [
         9,
         9
@@ -212,13 +212,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461051,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Cracked Skull",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_critical-injuries-head.Item.jcOCxBFrKo5oBmOy",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_critical-injuries-head.Item.jcOCxBFrKo5oBmOy",
       "description": "",
       "flags": {},
       "_key": "!tables.results!QiwaqQtocypL0FXG.H9esuRsYtSHCwxKy"
@@ -226,7 +226,7 @@
     {
       "_id": "0xKBKE6t5ATy3T6Y",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/critical_injuries/damaged_ear.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/critical_injuries/damaged_ear.svg",
       "range": [
         10,
         10
@@ -239,13 +239,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461052,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Damaged Ear",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_critical-injuries-head.Item.qRkCxq0KTuBnw2wj",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_critical-injuries-head.Item.qRkCxq0KTuBnw2wj",
       "description": "",
       "flags": {},
       "_key": "!tables.results!QiwaqQtocypL0FXG.0xKBKE6t5ATy3T6Y"
@@ -253,7 +253,7 @@
     {
       "_id": "XjXBUzVoeLi39Zjn",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/critical_injuries/crushed_windpipe.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/critical_injuries/crushed_windpipe.svg",
       "range": [
         11,
         11
@@ -266,13 +266,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461051,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Crushed Windpipe",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_critical-injuries-head.Item.mVE8ovTniNKFs9Y7",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_critical-injuries-head.Item.mVE8ovTniNKFs9Y7",
       "description": "",
       "flags": {},
       "_key": "!tables.results!QiwaqQtocypL0FXG.XjXBUzVoeLi39Zjn"
@@ -280,7 +280,7 @@
     {
       "_id": "P3mRnto1pVz4bs9R",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/critical_injuries/lost_ear.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/critical_injuries/lost_ear.svg",
       "range": [
         12,
         12
@@ -293,13 +293,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461052,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Lost Ear",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_critical-injuries-head.Item.q7yxRKUMzOf9o5qO",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_critical-injuries-head.Item.q7yxRKUMzOf9o5qO",
       "description": "",
       "flags": {},
       "_key": "!tables.results!QiwaqQtocypL0FXG.P3mRnto1pVz4bs9R"
@@ -311,7 +311,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228461053,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

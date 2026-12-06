@@ -10,7 +10,7 @@
     {
       "_id": "pXWJgAjL94Fgr83F",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/ammo/grenade_teargas.png",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/ammo/grenade_teargas.png",
       "range": [
         1,
         1
@@ -23,13 +23,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460978,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Grenade (Teargas)",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_ammo.Item.3rtsVDMaB16lc5tY",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_ammo.Item.3rtsVDMaB16lc5tY",
       "description": "",
       "flags": {},
       "_key": "!tables.results!xWZowpQzG7fpmoP7.pXWJgAjL94Fgr83F"
@@ -37,7 +37,7 @@
     {
       "_id": "kB1Uz1Ik3X5gbsgq",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/weapons/heavyPistol_poor.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/weapons/heavyPistol_poor.svg",
       "range": [
         2,
         2
@@ -50,13 +50,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460978,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "GunMart Smart Special",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.black-chrome_weapons.Item.RwZUbGdbyp5KTEc5",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.black-chrome_weapons.Item.RwZUbGdbyp5KTEc5",
       "description": "",
       "flags": {},
       "_key": "!tables.results!xWZowpQzG7fpmoP7.kB1Uz1Ik3X5gbsgq"
@@ -64,7 +64,7 @@
     {
       "_id": "j6zj2lwkNOsXUUPe",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/spinning_your_wheels/bicycle.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/spinning_your_wheels/bicycle.svg",
       "range": [
         3,
         3
@@ -77,13 +77,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460975,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Bicycle",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.dlc_spinning-your-wheels.Item.XIDIqcWCFJtzYeRw",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.dlc_spinning-your-wheels.Item.XIDIqcWCFJtzYeRw",
       "description": "",
       "flags": {},
       "_key": "!tables.results!xWZowpQzG7fpmoP7.j6zj2lwkNOsXUUPe"
@@ -91,7 +91,7 @@
     {
       "_id": "Y8W7Mp8xVqTOTcDg",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/weapons/GrenadeLauncher.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/weapons/GrenadeLauncher.svg",
       "range": [
         4,
         4
@@ -104,13 +104,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460977,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Flare Gun",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.dlc_woodchippers-garage.Item.moqJ5beR4WqWCpZM",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.dlc_woodchippers-garage.Item.moqJ5beR4WqWCpZM",
       "description": "",
       "flags": {},
       "_key": "!tables.results!xWZowpQzG7fpmoP7.Y8W7Mp8xVqTOTcDg"
@@ -118,7 +118,7 @@
     {
       "_id": "HEpyqeyPVjaNh0Uf",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/armor/bullet_proof_shield.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/armor/bullet_proof_shield.svg",
       "range": [
         5,
         5
@@ -131,13 +131,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460976,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Bullet Proof Shield",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_armor.Item.Bg1YEeF25HhfrzOG",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_armor.Item.Bg1YEeF25HhfrzOG",
       "description": "",
       "flags": {},
       "_key": "!tables.results!xWZowpQzG7fpmoP7.HEpyqeyPVjaNh0Uf"
@@ -145,7 +145,7 @@
     {
       "_id": "CLYP5a79aDXgfBJc",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/weapons/veryHeavyPistol.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/weapons/veryHeavyPistol.svg",
       "range": [
         6,
         6
@@ -158,13 +158,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460976,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Crusher",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.dlc_the-12-days-of-gunmas.Item.cUgtpdroFgBBJGam",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.dlc_the-12-days-of-gunmas.Item.cUgtpdroFgBBJGam",
       "description": "",
       "flags": {},
       "_key": "!tables.results!xWZowpQzG7fpmoP7.CLYP5a79aDXgfBJc"
@@ -172,7 +172,7 @@
     {
       "_id": "JmBWc0G5bpw0tIC7",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/ammo/pistolheavy_rubber.png",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/ammo/pistolheavy_rubber.png",
       "range": [
         2,
         2
@@ -185,13 +185,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460978,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Heavy Pistol (Rubber)",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_ammo.Item.WOJD6hQVUVEK8AsJ",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_ammo.Item.WOJD6hQVUVEK8AsJ",
       "description": "",
       "flags": {},
       "_key": "!tables.results!xWZowpQzG7fpmoP7.JmBWc0G5bpw0tIC7"
@@ -199,7 +199,7 @@
     {
       "_id": "csBVQiIWZ7TzP3ni",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/gear/roadflare.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/gear/roadflare.svg",
       "range": [
         4,
         4
@@ -212,13 +212,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460982,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Road Flare",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_gear.Item.EUZBOSRdQWOqKVUg",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_gear.Item.EUZBOSRdQWOqKVUg",
       "description": "",
       "flags": {},
       "_key": "!tables.results!xWZowpQzG7fpmoP7.csBVQiIWZ7TzP3ni"
@@ -226,7 +226,7 @@
     {
       "_id": "srJ48dB0LAX4UuXl",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/ammo/shotgun_shell_basic.png",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/ammo/shotgun_shell_basic.png",
       "range": [
         6,
         6
@@ -239,13 +239,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460983,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Shotgun Shell (Basic)",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_ammo.Item.mkI1KpjAOUz9PxRM",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_ammo.Item.mkI1KpjAOUz9PxRM",
       "description": "",
       "flags": {},
       "_key": "!tables.results!xWZowpQzG7fpmoP7.srJ48dB0LAX4UuXl"
@@ -253,7 +253,7 @@
     {
       "_id": "8GiUMH48KDkiJc3c",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/ammo/pistolheavy_basic.png",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/ammo/pistolheavy_basic.png",
       "range": [
         2,
         2
@@ -266,13 +266,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460978,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Heavy Pistol (Basic)",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_ammo.Item.jmia1vHSv6bdQEVP",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_ammo.Item.jmia1vHSv6bdQEVP",
       "description": "",
       "flags": {},
       "_key": "!tables.results!xWZowpQzG7fpmoP7.8GiUMH48KDkiJc3c"
@@ -284,7 +284,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460987,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

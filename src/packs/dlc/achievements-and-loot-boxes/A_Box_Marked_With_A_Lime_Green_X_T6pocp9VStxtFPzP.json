@@ -10,7 +10,7 @@
     {
       "_id": "JMQL50Vwsp7AMmWo",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/gear/memory_chip.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/gear/memory_chip.svg",
       "range": [
         1,
         1
@@ -23,13 +23,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460977,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Elflines Online",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.dlc_elflines-online.Item.yobTPhOaGRpfkjz8",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.dlc_elflines-online.Item.yobTPhOaGRpfkjz8",
       "description": "",
       "flags": {},
       "_key": "!tables.results!T6pocp9VStxtFPzP.JMQL50Vwsp7AMmWo"
@@ -37,7 +37,7 @@
     {
       "_id": "r6fFsAFxIRq1HriP",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/gear/disposable_cellphone.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/gear/disposable_cellphone.svg",
       "range": [
         2,
         2
@@ -50,7 +50,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460974,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -63,7 +63,7 @@
     {
       "_id": "a6fZu5y7jIoTN38p",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/black-chrome/modular-hand.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/black-chrome/modular-hand.svg",
       "range": [
         3,
         3
@@ -76,13 +76,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460980,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Modular Finger Cyberhand",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.black-chrome_cyberware.Item.f9u0uhwRBcunP0gz",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.black-chrome_cyberware.Item.f9u0uhwRBcunP0gz",
       "description": "",
       "flags": {},
       "_key": "!tables.results!T6pocp9VStxtFPzP.a6fZu5y7jIoTN38p"
@@ -90,7 +90,7 @@
     {
       "_id": "g0YvDqhptZVY8bIh",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/clothing/generic_jewelry.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/clothing/generic_jewelry.svg",
       "range": [
         4,
         4
@@ -103,13 +103,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460979,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Leisurewear Jewelry",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_clothing.Item.Q7LFdojJFEIRaLlN",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_clothing.Item.Q7LFdojJFEIRaLlN",
       "description": "",
       "flags": {},
       "_key": "!tables.results!T6pocp9VStxtFPzP.g0YvDqhptZVY8bIh"
@@ -117,7 +117,7 @@
     {
       "_id": "lcpBqFf1ztvwm6ZJ",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/gear/agent.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/gear/agent.svg",
       "range": [
         5,
         5
@@ -130,13 +130,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460974,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Agent",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_gear.Item.GqYz689ddSKQHMen",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_gear.Item.GqYz689ddSKQHMen",
       "description": "",
       "flags": {},
       "_key": "!tables.results!T6pocp9VStxtFPzP.lcpBqFf1ztvwm6ZJ"
@@ -144,7 +144,7 @@
     {
       "_id": "X7XamnHpkEyA1BOt",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/gear/smart_glasses.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/gear/smart_glasses.svg",
       "range": [
         6,
         6
@@ -157,13 +157,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460984,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Smart Glasses",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_gear.Item.it4Mfyti7WPpuuYE",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_gear.Item.it4Mfyti7WPpuuYE",
       "description": "",
       "flags": {},
       "_key": "!tables.results!T6pocp9VStxtFPzP.X7XamnHpkEyA1BOt"
@@ -171,7 +171,7 @@
     {
       "_id": "bEJSghOjTTcHngHW",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/gear/disposable_cellphone.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/gear/disposable_cellphone.svg",
       "range": [
         2,
         2
@@ -184,13 +184,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460976,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Disposable Cell Phone",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_gear.Item.OjMJ2SyoMr4VWmnm",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_gear.Item.OjMJ2SyoMr4VWmnm",
       "description": "",
       "flags": {},
       "_key": "!tables.results!T6pocp9VStxtFPzP.bEJSghOjTTcHngHW"
@@ -202,7 +202,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460987,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

@@ -3,14 +3,14 @@
   "description": "<p>Core Rulebook Page 173</p>",
   "displayRoll": false,
   "formula": "",
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/default/Default_DV_Table.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/default/Default_DV_Table.svg",
   "name": "DV Sniper Rifle",
   "replacement": false,
   "results": [
     {
       "_id": "AnJSLgU7nRK1Sxm6",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/default/Default_DV_Table.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/default/Default_DV_Table.svg",
       "range": [
         0,
         6
@@ -23,7 +23,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461066,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -36,7 +36,7 @@
     {
       "_id": "g2O45Ydz0ufE0G8i",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/default/Default_DV_Table.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/default/Default_DV_Table.svg",
       "range": [
         7,
         12
@@ -49,7 +49,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461065,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -62,7 +62,7 @@
     {
       "_id": "Wz5HBYCn5x3QYYBh",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/default/Default_DV_Table.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/default/Default_DV_Table.svg",
       "range": [
         13,
         25
@@ -75,7 +75,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461064,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -88,7 +88,7 @@
     {
       "_id": "CqHX38RWIKwQStyx",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/default/Default_DV_Table.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/default/Default_DV_Table.svg",
       "range": [
         51,
         100
@@ -101,7 +101,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461056,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -114,7 +114,7 @@
     {
       "_id": "tlMg2N7wYokVJfR7",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/default/Default_DV_Table.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/default/Default_DV_Table.svg",
       "range": [
         101,
         200
@@ -127,7 +127,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461058,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -140,7 +140,7 @@
     {
       "_id": "3v0u24AQsBHApMj7",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/default/Default_DV_Table.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/default/Default_DV_Table.svg",
       "range": [
         201,
         400
@@ -153,7 +153,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461058,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -166,7 +166,7 @@
     {
       "_id": "kNXXtVOUx9AinD0W",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/default/Default_DV_Table.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/default/Default_DV_Table.svg",
       "range": [
         401,
         800
@@ -179,7 +179,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461063,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -192,7 +192,7 @@
     {
       "_id": "GA0ttbneIsLDdsDC",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/default/Default_DV_Table.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/default/Default_DV_Table.svg",
       "range": [
         26,
         50
@@ -205,7 +205,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461062,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -222,7 +222,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228461072,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

@@ -12,7 +12,7 @@
         "expired": false
       },
       "flags": {
-        "cyberpunk-red-core-dmbank": {
+        "cyberpunk-red-core-dmrin": {
           "changes": {
             "cats": {
               "0": "misc"
@@ -26,7 +26,7 @@
           }
         }
       },
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/critical_injuries/broken_jaw.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/critical_injuries/broken_jaw.svg",
       "name": "Broken Jaw",
       "statuses": [],
       "system": {
@@ -47,7 +47,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460836,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -62,14 +62,14 @@
     }
   ],
   "flags": {
-    "cyberpunk-red-core-dmbank": {
+    "cyberpunk-red-core-dmrin": {
       "_migration": {
         "current": 33,
         "previous": "24"
       }
     }
   },
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/critical_injuries/broken_jaw.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/critical_injuries/broken_jaw.svg",
   "name": "Broken Jaw",
   "system": {
     "deathSaveIncrease": false,
@@ -102,7 +102,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460834,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

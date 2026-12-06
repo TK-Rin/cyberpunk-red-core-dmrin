@@ -16,7 +16,7 @@ import { NC_SCOPE } from "../util.js";
 import { T } from "../net/i18n.js";
 import { metresPerUnit } from "../combat/ranges.js";
 
-const SYS = "cyberpunk-red-core-dmbank";
+const SYS = "cyberpunk-red-core-dmrin";
 const FLAG_POINTS = "arPoints";
 const RANGE_KEY = "nc.arRange";
 const COL = { cable: 0xff3b4e, cableHot: 0xffc2c9, barrier: 0x39ff8a, jack: 0x43f1ff, veil: 0x010805, tint: 0x06301b, scan: 0x5dffa8 };

@@ -2,14 +2,14 @@
   "_id": "cnI1LNiN3K45ZBrD",
   "effects": [],
   "flags": {
-    "cyberpunk-red-core-dmbank": {
+    "cyberpunk-red-core-dmrin": {
       "_migration": {
         "current": 33,
         "previous": "24"
       }
     }
   },
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/the_12_days_of_gearmas/skidrow_packshield.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/the_12_days_of_gearmas/skidrow_packshield.svg",
   "name": "PackShield",
   "system": {
     "bodyLocation": {
@@ -22,7 +22,7 @@
       "isConcealed": false
     },
     "description": {
-      "value": "<p>Businesswear Backpack Bulletproof Shield hybrid.</p>\n<p>\n  Can carry items like a\n  @UUID[Compendium.cyberpunk-red-core-dmbank.core_gear.Item.y2a4HDhIl7FlJyD7]{Carryall},\n  and be equipped in your hand like a shield.\n</p>\n<p>Only provides protection when equipped in a hand.</p>\n<p>\n  Cannot be installed in\n  @UUID[Compendium.cyberpunk-red-core-dmbank.core_cyberware.Item.I08f3hOEgAPNG4kJ]{Popup\n  Shield}.\n</p>\n"
+      "value": "<p>Businesswear Backpack Bulletproof Shield hybrid.</p>\n<p>\n  Can carry items like a\n  @UUID[Compendium.cyberpunk-red-core-dmrin.core_gear.Item.y2a4HDhIl7FlJyD7]{Carryall},\n  and be equipped in your hand like a shield.\n</p>\n<p>Only provides protection when equipped in a hand.</p>\n<p>\n  Cannot be installed in\n  @UUID[Compendium.cyberpunk-red-core-dmrin.core_cyberware.Item.I08f3hOEgAPNG4kJ]{Popup\n  Shield}.\n</p>\n"
     },
     "equipped": "owned",
     "favorite": false,
@@ -66,7 +66,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228461037,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

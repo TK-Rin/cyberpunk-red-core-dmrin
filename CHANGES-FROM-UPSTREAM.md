@@ -35,7 +35,7 @@ deletion updates still print V14 deprecation warnings in the console (harmless).
 
 ## Package identity
 
-- The system id is `cyberpunk-red-core-dmbank` instead of `cyberpunk-red-core`, so it installs beside the official
+- The system id is `cyberpunk-red-core-dmrin` instead of `cyberpunk-red-core`, so it installs beside the official
   system. Every `systems/cyberpunk-red-core/…` path, every `Compendium.cyberpunk-red-core.…` link, the pack
   `system` fields and the translation files in `babele/` were rewritten to the new id.
 - Title "DM Bank Night City Edition: for use with Cyberpunk RED"; `url`, `manifest`, `download`, `bugs`,

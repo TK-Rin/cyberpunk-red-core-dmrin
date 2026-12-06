@@ -10,7 +10,7 @@
     {
       "_id": "fABg1vUrxkxVFiXh",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/black-chrome-plus/scavenged-armor.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/black-chrome-plus/scavenged-armor.svg",
       "range": [
         1,
         1
@@ -23,13 +23,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460982,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Scavenged Armor",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.dlc_black-chrome-plus.Item.ZWoM763wXSI3njJA",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.dlc_black-chrome-plus.Item.ZWoM763wXSI3njJA",
       "description": "",
       "flags": {},
       "_key": "!tables.results!bOtq937SNIahmbeK.fABg1vUrxkxVFiXh"
@@ -37,7 +37,7 @@
     {
       "_id": "4kibUUAHR3AIsfNo",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/ammo/grenade_incendiary.png",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/ammo/grenade_incendiary.png",
       "range": [
         2,
         2
@@ -50,13 +50,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460977,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Grenade (Incendiary)",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_ammo.Item.IJhN5QHmu4hAJxLo",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_ammo.Item.IJhN5QHmu4hAJxLo",
       "description": "",
       "flags": {},
       "_key": "!tables.results!bOtq937SNIahmbeK.4kibUUAHR3AIsfNo"
@@ -64,7 +64,7 @@
     {
       "_id": "3TasXLmE9oieBVdw",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/black-chrome/neo-soviet-cyberarm.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/black-chrome/neo-soviet-cyberarm.svg",
       "range": [
         3,
         3
@@ -77,13 +77,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460980,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Neo-Soviet Cyberarm",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.black-chrome_cyberware.Item.MfNQoF64u5w8cK7A",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.black-chrome_cyberware.Item.MfNQoF64u5w8cK7A",
       "description": "",
       "flags": {},
       "_key": "!tables.results!bOtq937SNIahmbeK.3TasXLmE9oieBVdw"
@@ -91,7 +91,7 @@
     {
       "_id": "EecXu96GFBGINFti",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/weapons/AssaultRifle_poor.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/weapons/AssaultRifle_poor.svg",
       "range": [
         4,
         4
@@ -104,13 +104,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460985,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "ST-5 Assault Rifle",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.dlc_the-12-days-of-gunmas.Item.poMp4coxB8SORzvi",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.dlc_the-12-days-of-gunmas.Item.poMp4coxB8SORzvi",
       "description": "",
       "flags": {},
       "_key": "!tables.results!bOtq937SNIahmbeK.EecXu96GFBGINFti"
@@ -118,7 +118,7 @@
     {
       "_id": "uCN8IKzSfQcwODf8",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/weapons/AssaultRifle.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/weapons/AssaultRifle.svg",
       "range": [
         5,
         5
@@ -131,13 +131,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460985,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "SurvivalMaster",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.dlc_black-chrome-plus.Item.5boGB9jFKUJ9cSMR",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.dlc_black-chrome-plus.Item.5boGB9jFKUJ9cSMR",
       "description": "",
       "flags": {},
       "_key": "!tables.results!bOtq937SNIahmbeK.uCN8IKzSfQcwODf8"
@@ -145,7 +145,7 @@
     {
       "_id": "pUmneVMNecBD6xLc",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/ammo/rifle_rubber.png",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/ammo/rifle_rubber.png",
       "range": [
         4,
         4
@@ -158,13 +158,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460982,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Rifle (Rubber)",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_ammo.Item.qA9wmNHuGLsxBtRB",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_ammo.Item.qA9wmNHuGLsxBtRB",
       "description": "",
       "flags": {},
       "_key": "!tables.results!bOtq937SNIahmbeK.pUmneVMNecBD6xLc"
@@ -172,7 +172,7 @@
     {
       "_id": "VYOkYZW8dWTw78J6",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/ammo/rifle_rubber.png",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/ammo/rifle_rubber.png",
       "range": [
         5,
         5
@@ -185,13 +185,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460982,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Rifle (Rubber)",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_ammo.Item.qA9wmNHuGLsxBtRB",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_ammo.Item.qA9wmNHuGLsxBtRB",
       "description": "",
       "flags": {},
       "_key": "!tables.results!bOtq937SNIahmbeK.VYOkYZW8dWTw78J6"
@@ -199,7 +199,7 @@
     {
       "_id": "gW46vRTu751ecurO",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/ammo/rifle_basic.png",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/ammo/rifle_basic.png",
       "range": [
         4,
         4
@@ -212,13 +212,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460981,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Rifle (Basic)",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_ammo.Item.J3NfMgRdqoUwFDDs",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_ammo.Item.J3NfMgRdqoUwFDDs",
       "description": "",
       "flags": {},
       "_key": "!tables.results!bOtq937SNIahmbeK.gW46vRTu751ecurO"
@@ -226,7 +226,7 @@
     {
       "_id": "c882saQgR5Rml9cq",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/ammo/rifle_basic.png",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/ammo/rifle_basic.png",
       "range": [
         5,
         5
@@ -239,13 +239,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460981,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Rifle (Basic)",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_ammo.Item.J3NfMgRdqoUwFDDs",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_ammo.Item.J3NfMgRdqoUwFDDs",
       "description": "",
       "flags": {},
       "_key": "!tables.results!bOtq937SNIahmbeK.c882saQgR5Rml9cq"
@@ -253,7 +253,7 @@
     {
       "_id": "eD54BZDsA1AmnI7r",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/weapons/flamethrower.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/weapons/flamethrower.svg",
       "range": [
         6,
         6
@@ -266,13 +266,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460977,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Flamethrower",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_weapons.Item.qAqYtbD1yFgQNelR",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_weapons.Item.qAqYtbD1yFgQNelR",
       "description": "",
       "flags": {},
       "_key": "!tables.results!bOtq937SNIahmbeK.eD54BZDsA1AmnI7r"
@@ -280,7 +280,7 @@
     {
       "_id": "rfMkakfZl1fgqRNA",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/ammo/shotgun_shell_incendiary.png",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/ammo/shotgun_shell_incendiary.png",
       "range": [
         6,
         6
@@ -293,13 +293,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460983,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Shotgun Shell (Incendiary)",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_ammo.Item.MdA5gBfCKbBuHGof",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_ammo.Item.MdA5gBfCKbBuHGof",
       "description": "",
       "flags": {},
       "_key": "!tables.results!bOtq937SNIahmbeK.rfMkakfZl1fgqRNA"
@@ -311,7 +311,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460987,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

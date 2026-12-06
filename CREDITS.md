@@ -1,5 +1,14 @@
 # Credits & License
 
+## DM Rin Night City Edition
+DM Rin Night City Edition (`cyberpunk-red-core-dmrin`) is DM Rin's fork of
+**DM Bank Night City Edition** by **DM Bank** (https://github.com/dm-bank-vtt/cyberpunk-red-core-dmbank).
+It starts from DM Bank's source; the V13–V14 port, the Night City UI and everything described in the
+DM Bank sections below are DM Bank's work. DM Rin's changes are listed in `CHANGELOG.md`.
+This fork is not affiliated with or endorsed by DM Bank. Report its bugs to
+https://github.com/TK-Rin/cyberpunk-red-core-dmrin/issues, not to DM Bank or The Project Red Team.
+The sections below are DM Bank's credits, kept as they were.
+
 ## Original system
 DM Bank Night City Edition is an **unofficial fork** of **Cyberpunk RED Core** for Foundry VTT,
 created and maintained by **The Project Red Team** and contributors.

@@ -1,8 +1,26 @@
 # Changelog
 
-All notable changes to DM Bank Night City Edition are listed here.
+All notable changes to DM Rin Night City Edition are listed here, followed by DM Bank Night City Edition's own history.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 The in-game changelog compendium is upstream's and is not updated for this fork.
+
+## DM Rin - Unreleased
+
+### Based on
+
+- [DM Bank Night City Edition](https://github.com/dm-bank-vtt/cyberpunk-red-core-dmbank) by DM Bank, `main` at commit 079600f (after 1.0.0).
+
+### Changed
+
+- New system id `cyberpunk-red-core-dmrin` and title "DM Rin Night City Edition", so it installs next to DM Bank's system. All compendium, flag, setting and template references use the new id.
+- Manifest, download, issue and readme links point at https://github.com/TK-Rin/cyberpunk-red-core-dmrin. README and CREDITS credit DM Bank.
+
+### Fixed
+
+- Creating an Active Effect on an actor while its sheet was open failed with `Cannot read properties of undefined (reading 'mixins')`: effects were sent into the item-stacking code (`CPRActor#createEmbeddedDocuments`).
+- No more "global Ruler" deprecation warning on world load: the Foundry V12 ruler fallback only reads the global `Ruler` when the V13+ ruler API is missing.
+
+# DM Bank Night City Edition
 
 ## 1.0.0 - 2026-11-24
 
@@ -32,7 +50,7 @@ The in-game changelog compendium is upstream's and is not updated for this fork.
 ### Changed
 
 - Runs on Foundry V13–V14 (upstream v0.92.4 stops at V12).
-- New name "DM Bank Night City Edition: for use with Cyberpunk RED" and the system id `cyberpunk-red-core-dmbank`, so it installs beside the official system.
+- New name "DM Bank Night City Edition: for use with Cyberpunk RED" and the system id `cyberpunk-red-core-dmrin`, so it installs beside the official system.
 
 ### Removed
 
@@ -43,6 +61,6 @@ The in-game changelog compendium is upstream's and is not updated for this fork.
 ### Known limitations
 
 - New worlds only. Worlds from the official Cyberpunk RED Core can't be moved yet; don't edit `world.json` by hand.
-- Modules made only for `cyberpunk-red-core` don't show in worlds using this system until their authors add `cyberpunk-red-core-dmbank` to their manifest.
+- Modules made only for `cyberpunk-red-core` don't show in worlds using this system until their authors add `cyberpunk-red-core-dmrin` to their manifest.
 - Actor and item sheets are still ApplicationV1.
 - Tested on Foundry V14 (build 368). Foundry V13 is supported but this release was not tested on it yet.

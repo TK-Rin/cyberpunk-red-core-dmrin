@@ -73,7 +73,7 @@
   "playlistSound": null,
   "regions": [],
   "sounds": [],
-  "thumb": "systems/cyberpunk-red-core-dmbank/assets/scenes/Dystopian_City_Junction_thumb.webp",
+  "thumb": "systems/cyberpunk-red-core-dmrin/assets/scenes/Dystopian_City_Junction_thumb.webp",
   "tiles": [],
   "tokenVision": true,
   "tokens": [],
@@ -86,7 +86,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228461230,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

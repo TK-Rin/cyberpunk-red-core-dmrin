@@ -2,14 +2,14 @@
   "_id": "1MfdA9oTKtUnwuUl",
   "effects": [],
   "flags": {
-    "cyberpunk-red-core-dmbank": {
+    "cyberpunk-red-core-dmrin": {
       "_migration": {
         "current": 33,
         "previous": "24"
       }
     }
   },
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/default/Default_Skill.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/default/Default_Skill.svg",
   "name": "Language (Portuguese)",
   "system": {
     "basic": false,
@@ -35,7 +35,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460909,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

@@ -29,7 +29,7 @@ const SYSTEMS = {
 
 const BODY_W = 620;
 const BODY_H = 1428;
-const BODY_SRC = "systems/cyberpunk-red-core-dmbank/assets/dmbank/body-scan.webp";
+const BODY_SRC = "systems/cyberpunk-red-core-dmrin/assets/dmbank/body-scan.webp";
 
 function bodySvg() {
   return `

@@ -3,7 +3,7 @@
   "description": "<p>12 Days of REDmas Page 3</p>",
   "displayRoll": false,
   "formula": "",
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/default/Default_DV_Table.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/default/Default_DV_Table.svg",
   "name": "DV Long-Barrel Pistol",
   "replacement": false,
   "results": [
@@ -23,7 +23,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461056,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -49,7 +49,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461054,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -75,7 +75,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461055,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -101,7 +101,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461064,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -127,7 +127,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461065,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -153,7 +153,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461066,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -179,7 +179,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461066,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -205,7 +205,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461069,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -222,7 +222,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228461071,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

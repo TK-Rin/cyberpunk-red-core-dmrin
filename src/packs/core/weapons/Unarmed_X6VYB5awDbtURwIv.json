@@ -2,14 +2,14 @@
   "_id": "X6VYB5awDbtURwIv",
   "effects": [],
   "flags": {
-    "cyberpunk-red-core-dmbank": {
+    "cyberpunk-red-core-dmrin": {
       "_migration": {
         "current": 33,
         "previous": "24"
       }
     }
   },
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/weapons/unarmed.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/weapons/unarmed.svg",
   "name": "Unarmed",
   "system": {
     "ammoVariety": [],
@@ -73,7 +73,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460959,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

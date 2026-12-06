@@ -109,12 +109,12 @@ export default function overrideRulerFunctions() {
     CONFIG.Token.rulerClass = CPRTokenRuler;
   }
 
-  // Foundry V12 and older.
-  const LegacyRuler = globalThis.Ruler;
-  if (
-    !BaseRuler?.prototype?._getWaypointLabelContext &&
-    LegacyRuler?.prototype?._getSegmentLabel
-  ) {
+  // Foundry V12 and older. Only read the global Ruler when the V13+ API is
+  // missing: reading it on V13+ logs a deprecation warning (removed in V15).
+  const LegacyRuler = BaseRuler?.prototype?._getWaypointLabelContext
+    ? null
+    : globalThis.Ruler;
+  if (LegacyRuler?.prototype?._getSegmentLabel) {
     const foundryPrototype = LegacyRuler.prototype._getSegmentLabel;
     LegacyRuler.prototype._getSegmentLabel = function _getSegmentLabel(
       segment,

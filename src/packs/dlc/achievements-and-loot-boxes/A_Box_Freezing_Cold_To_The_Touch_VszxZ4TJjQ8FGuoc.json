@@ -10,7 +10,7 @@
     {
       "_id": "JiMN6zADBZGPIqHC",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/clothing/generic_mirrorshades.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/clothing/generic_mirrorshades.svg",
       "range": [
         1,
         1
@@ -23,13 +23,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460976,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Bohemian Mirrorshades",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_clothing.Item.Xi3LUVQem3nBHgB1",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_clothing.Item.Xi3LUVQem3nBHgB1",
       "description": "",
       "flags": {},
       "_key": "!tables.results!VszxZ4TJjQ8FGuoc.JiMN6zADBZGPIqHC"
@@ -37,7 +37,7 @@
     {
       "_id": "wqG4JWoUVJYhyJqH",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/black-chrome/street-viper-riding-suit.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/black-chrome/street-viper-riding-suit.svg",
       "range": [
         2,
         2
@@ -50,13 +50,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460985,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Street Viper Riding Suit",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.black-chrome_armor.Item.OzfbjQ3nPCCf6BQQ",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.black-chrome_armor.Item.OzfbjQ3nPCCf6BQQ",
       "description": "",
       "flags": {},
       "_key": "!tables.results!VszxZ4TJjQ8FGuoc.wqG4JWoUVJYhyJqH"
@@ -64,7 +64,7 @@
     {
       "_id": "qVw9IIb1peHOxlXK",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/cyberware/cybereye.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/cyberware/cybereye.svg",
       "range": [
         3,
         3
@@ -77,13 +77,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460985,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Sponsored Cybereye",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.black-chrome_cyberware.Item.BYDAED1axkFYm1h9",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.black-chrome_cyberware.Item.BYDAED1axkFYm1h9",
       "description": "",
       "flags": {},
       "_key": "!tables.results!VszxZ4TJjQ8FGuoc.qVw9IIb1peHOxlXK"
@@ -91,7 +91,7 @@
     {
       "_id": "C1PBkQkgZesy7QSz",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/black-chrome/skidrow-trench.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/black-chrome/skidrow-trench.svg",
       "range": [
         4,
         4
@@ -104,13 +104,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460983,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Skid Row Trench",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.black-chrome_armor.Item.xVE36X9aE4m3mRza",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.black-chrome_armor.Item.xVE36X9aE4m3mRza",
       "description": "",
       "flags": {},
       "_key": "!tables.results!VszxZ4TJjQ8FGuoc.C1PBkQkgZesy7QSz"
@@ -118,7 +118,7 @@
     {
       "_id": "1luj1hZCHHXcW6eT",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/hornets_pharmacy/prime_time.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/hornets_pharmacy/prime_time.svg",
       "range": [
         5,
         5
@@ -131,13 +131,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460980,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Prime Time",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.dlc_hornets-pharmacy.Item.RZ7P9nSOB21pfiaI",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.dlc_hornets-pharmacy.Item.RZ7P9nSOB21pfiaI",
       "description": "",
       "flags": {},
       "_key": "!tables.results!VszxZ4TJjQ8FGuoc.1luj1hZCHHXcW6eT"
@@ -145,7 +145,7 @@
     {
       "_id": "xdzTOenYphIk50Dk",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/black-chrome/laser-light-street-jacket.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/black-chrome/laser-light-street-jacket.svg",
       "range": [
         6,
         6
@@ -158,13 +158,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460978,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Laser Light Street Jacket",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.black-chrome_armor.Item.fyi3U9v6On4r1iiO",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.black-chrome_armor.Item.fyi3U9v6On4r1iiO",
       "description": "",
       "flags": {},
       "_key": "!tables.results!VszxZ4TJjQ8FGuoc.xdzTOenYphIk50Dk"
@@ -176,7 +176,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460987,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

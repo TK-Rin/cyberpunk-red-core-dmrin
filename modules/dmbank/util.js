@@ -1,4 +1,4 @@
-export const NC_SCOPE = "cyberpunk-red-core-dmbank";
+export const NC_SCOPE = "cyberpunk-red-core-dmrin";
 
 /** Is the Night City (DM Bank) theme active? */
 export function isNightCity() {

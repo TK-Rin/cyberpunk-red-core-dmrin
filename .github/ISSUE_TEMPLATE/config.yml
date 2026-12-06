@@ -1,8 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: "Ask in #cyberpunk-red on Discord"
-    url: https://discord.gg/pBnkhnr2da
-    about: Questions, help and quick bug checks. When you join, pick the Cyberpunk RED answer in the welcome questions.
-  - name: "Moving a world from the official Cyberpunk RED Core?"
-    url: https://github.com/dm-bank-vtt/cyberpunk-red-core-dmbank#existing-worlds
-    about: This release is for new worlds only. Read "Existing worlds" before opening an issue.
+  - name: "Moving a world from DM Bank or the official Cyberpunk RED Core?"
+    url: https://github.com/TK-Rin/cyberpunk-red-core-dmrin#existing-worlds
+    about: This system is for new worlds only. Read "Existing worlds" before opening an issue.

@@ -402,10 +402,10 @@ CPR.netArchDifficulty = {
 
 // game.system is not defined when this file is read, so there is a magic string here
 CPR.defaultCriticalInjuryTable =
-  "cyberpunk-red-core-dmbank.internal_critical-injury-tables";
-CPR.defaultNetArchTable = "cyberpunk-red-core-dmbank.internal_net-rolltables";
-CPR.defaultDvTable = "cyberpunk-red-core-dmbank.internal_dv-tables";
-CPR.changelogCompendium = "cyberpunk-red-core-dmbank.other_changelog";
+  "cyberpunk-red-core-dmrin.internal_critical-injury-tables";
+CPR.defaultNetArchTable = "cyberpunk-red-core-dmrin.internal_net-rolltables";
+CPR.defaultDvTable = "cyberpunk-red-core-dmrin.internal_dv-tables";
+CPR.changelogCompendium = "cyberpunk-red-core-dmrin.other_changelog";
 
 CPR.criticalInjuryLocation = {
   body: "CPR.global.location.body",

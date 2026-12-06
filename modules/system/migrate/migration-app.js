@@ -262,7 +262,7 @@ export default class MigrationApp extends HandlebarsApplicationMixin(
    */
   static PARTS = {
     body: {
-      template: `systems/cyberpunk-red-core-dmbank/templates/migration/migration-app.hbs`,
+      template: `systems/cyberpunk-red-core-dmrin/templates/migration/migration-app.hbs`,
     },
   };
 

@@ -40,7 +40,7 @@ export default class CPRActiveEffectSheet extends HandlebarsApplicationMixin(
 
   static PARTS = {
     form: {
-      template: "systems/cyberpunk-red-core-dmbank/templates/effects/cpr-active-effect-sheet.hbs",
+      template: "systems/cyberpunk-red-core-dmrin/templates/effects/cpr-active-effect-sheet.hbs",
       scrollable: [".changes-list"],
     },
   };

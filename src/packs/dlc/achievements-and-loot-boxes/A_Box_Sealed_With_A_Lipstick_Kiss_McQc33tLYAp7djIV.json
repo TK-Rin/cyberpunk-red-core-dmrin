@@ -10,7 +10,7 @@
     {
       "_id": "qARQwKszLKCxPfQz",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/weapons/CombatKnife.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/weapons/CombatKnife.svg",
       "range": [
         1,
         1
@@ -23,13 +23,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460976,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Combat Knife",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_weapons.Item.UlNLm2tio4pdgOgV",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_weapons.Item.UlNLm2tio4pdgOgV",
       "description": "",
       "flags": {},
       "_key": "!tables.results!McQc33tLYAp7djIV.qARQwKszLKCxPfQz"
@@ -37,7 +37,7 @@
     {
       "_id": "l2HE2AEJWDP4KWxL",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/ammo/grenade_flashbang.png",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/ammo/grenade_flashbang.png",
       "range": [
         3,
         3
@@ -50,13 +50,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460983,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Shuriken Tornado Grenade",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.black-chrome_ammo.Item.KPSBX2Ns6cj6JC4v",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.black-chrome_ammo.Item.KPSBX2Ns6cj6JC4v",
       "description": "",
       "flags": {},
       "_key": "!tables.results!McQc33tLYAp7djIV.l2HE2AEJWDP4KWxL"
@@ -64,7 +64,7 @@
     {
       "_id": "Z4X7w54H3NbzzFwz",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/clothing/generic_footwear.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/clothing/generic_footwear.svg",
       "range": [
         4,
         4
@@ -77,13 +77,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460975,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Asia Pop Footwear",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_clothing.Item.zbGmb4qw3DWOX9c5",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_clothing.Item.zbGmb4qw3DWOX9c5",
       "description": "",
       "flags": {},
       "_key": "!tables.results!McQc33tLYAp7djIV.Z4X7w54H3NbzzFwz"
@@ -91,7 +91,7 @@
     {
       "_id": "iQoEKgujgMhvPqeP",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/clothing/generic_top.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/clothing/generic_top.svg",
       "range": [
         5,
         5
@@ -104,7 +104,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460974,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -117,7 +117,7 @@
     {
       "_id": "xkhT1oZHM1csCCb0",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/weapons/CombatKnife.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/weapons/CombatKnife.svg",
       "range": [
         6,
         6
@@ -130,13 +130,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460986,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "White Hornet Tanto",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.black-chrome_weapons.Item.MVZoOzbbPrkBkj53",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.black-chrome_weapons.Item.MVZoOzbbPrkBkj53",
       "description": "",
       "flags": {},
       "_key": "!tables.results!McQc33tLYAp7djIV.xkhT1oZHM1csCCb0"
@@ -144,7 +144,7 @@
     {
       "_id": "O7yueN1blyInPhr9",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/cyberware/mr_studd.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/cyberware/mr_studd.svg",
       "range": [
         2,
         2
@@ -157,13 +157,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460980,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Mr. Studd Sexual Implant",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_cyberware.Item.AAzvZil3N8CJfwW8",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_cyberware.Item.AAzvZil3N8CJfwW8",
       "description": "",
       "flags": {},
       "_key": "!tables.results!McQc33tLYAp7djIV.O7yueN1blyInPhr9"
@@ -171,7 +171,7 @@
     {
       "_id": "KiNstFkzGSpxEExo",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/clothing/generic_top.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/clothing/generic_top.svg",
       "range": [
         5,
         5
@@ -184,13 +184,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460976,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Businesswear Top",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_clothing.Item.0NrP4N71Kcvywx31",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_clothing.Item.0NrP4N71Kcvywx31",
       "description": "",
       "flags": {},
       "_key": "!tables.results!McQc33tLYAp7djIV.KiNstFkzGSpxEExo"
@@ -202,7 +202,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460988,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

@@ -1,18 +1,24 @@
-# DM Bank Night City Edition
+# DM Rin Night City Edition
 
 **A Foundry VTT system for use with Cyberpunk RED.** Free and unofficial. Foundry V13–V14.
 
-> DM Bank Night City Edition is unofficial content provided under the Homebrew Content Policy of R. Talsorian Games and is not approved or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees.
+DM Rin Night City Edition is a personal fork of **[DM Bank Night City Edition](https://github.com/dm-bank-vtt/cyberpunk-red-core-dmbank)** by **DM Bank**, which is itself a fork of **Cyberpunk RED Core v0.92.4** by The Project Red Team. Almost everything here is their work: the rules automation, compendia and sheets come from The Project Red Team, and the V13–V14 port and the Night City UI come from DM Bank. All credit for that goes to them. See [Credits & License](#credits--license).
+
+> DM Rin Night City Edition is unofficial content provided under the Homebrew Content Policy of R. Talsorian Games and is not approved or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees.
 >
 > This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED. Cyberpunk is a registered trademark of CD PROJEKT S.A.
 >
-> This is an unofficial fork of Cyberpunk RED Core v0.92.4 by The Project Red Team (https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core), modified by DM Bank (first release 2026-11-24). It is not affiliated with or endorsed by The Project Red Team. Licensed under the GNU GPL v3; see [LICENSE](LICENSE). Third-party art, icons, maps and fonts are credited in [CREDITS-UPSTREAM.md](CREDITS-UPSTREAM.md) under their own terms. You need the Cyberpunk RED core rulebook to play.
+> This is an unofficial fork of DM Bank Night City Edition (https://github.com/dm-bank-vtt/cyberpunk-red-core-dmbank), which is an unofficial fork of Cyberpunk RED Core v0.92.4 by The Project Red Team (https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core). It is not affiliated with or endorsed by DM Bank or The Project Red Team. Licensed under the GNU GPL v3; see [LICENSE](LICENSE). Third-party art, icons, maps and fonts are credited in [CREDITS-UPSTREAM.md](CREDITS-UPSTREAM.md) under their own terms. You need the Cyberpunk RED core rulebook to play.
 
 ![DM Bank Night City Edition](https://dm-bank-vtt.com/media/cyberpunk-red-core-dmbank/banner-1.webp)
 
-## Features
+## What DM Rin changes
 
-The rules automation, compendia and sheets of the original system, ported to Foundry V13–V14 and given the DM Bank Night City UI.
+The system id is `cyberpunk-red-core-dmrin`, so it installs next to DM Bank Night City Edition without clashing. Changes on top of DM Bank are listed in [CHANGELOG.md](CHANGELOG.md) under "DM Rin".
+
+## Features (from DM Bank Night City Edition)
+
+The screenshots below are DM Bank's, hosted on dm-bank-vtt.com.
 
 - **Holographic character sheet**: translucent panels, scanlines, a boot-up animation and an optional 3D tilt.
 
@@ -58,56 +64,50 @@ The rules automation, compendia and sheets of the original system, ported to Fou
 
   ![Combat HUD shortcut bar](https://dm-bank-vtt.com/media/cyberpunk-red-core-dmbank/banner-11.webp)
 
-Also: Humanity automation (EMP follows Humanity, with an optional Cyberpsychosis takeover), a Night City theme, and the fix for values that Foundry V14 never saved (skill levels, equip state, ammo, item amounts, cyberdeck rez, armor tracking). Most DM Bank features have a switch in Configure Settings.
+Also: Humanity automation (EMP follows Humanity, with an optional Cyberpsychosis takeover), a Night City theme, and the fix for values that Foundry V14 never saved (skill levels, equip state, ammo, item amounts, cyberdeck rez, armor tracking). Most features have a switch in Configure Settings.
 
 ## Install
 
 In Foundry: **Game Systems → Install System**, paste this into **Manifest URL**, and click Install:
 
 ```
-https://github.com/dm-bank-vtt/cyberpunk-red-core-dmbank/releases/latest/download/system.json
+https://github.com/TK-Rin/cyberpunk-red-core-dmrin/releases/latest/download/system.json
 ```
 
-Then create a **new world** with DM Bank Night City Edition. Foundry V13 and V14 are supported; 1.0.0 was tested on V14 (build 368) and not yet on V13, so please report anything that breaks there.
-
-Page: https://dm-bank-vtt.com/modules/cyberpunk-red-core-dmbank/
+Then create a **new world** with DM Rin Night City Edition. Foundry V13 and V14 are supported; it is tested on V14.
 
 ## Existing worlds
 
-This release is for **new worlds only**. Worlds from the official Cyberpunk RED Core can't be moved to this system yet. A migration tool is planned (no date yet); follow [GitHub Releases](https://github.com/dm-bank-vtt/cyberpunk-red-core-dmbank/releases).
+Use a **new world**. Worlds made with DM Bank Night City Edition or the official Cyberpunk RED Core can't be moved to this system, because the system id is different.
 
 **Don't edit `world.json` yourself** to switch a world over. The world opens, but its settings, situational modifiers, shops and compendium links silently break.
 
 ## For Module authors
 
-Foundry matches Modules to systems by id, so a Module made only for the official `cyberpunk-red-core` does not show in worlds using this system. Users can't fix that themselves, because Foundry overwrites their edits on update. If your Module works with this system, add `cyberpunk-red-core-dmbank` next to `cyberpunk-red-core` in your `module.json`:
+Foundry matches Modules to systems by id, so a Module made only for the official `cyberpunk-red-core` does not show in worlds using this system. If your Module works with this system, add `cyberpunk-red-core-dmrin` next to `cyberpunk-red-core` in your `module.json`:
 
 ```json
 "relationships": {
   "systems": [
     { "id": "cyberpunk-red-core", "type": "system" },
-    { "id": "cyberpunk-red-core-dmbank", "type": "system" }
+    { "id": "cyberpunk-red-core-dmrin", "type": "system" }
   ]
 }
 ```
 
-Compendium and document links use the system id too: `Compendium.cyberpunk-red-core-dmbank.<pack>…` and `systems/cyberpunk-red-core-dmbank/…`.
+Compendium and document links use the system id too: `Compendium.cyberpunk-red-core-dmrin.<pack>…` and `systems/cyberpunk-red-core-dmrin/…`.
 
 ## Reporting bugs
 
-Report bugs on [GitHub Issues](https://github.com/dm-bank-vtt/cyberpunk-red-core-dmbank/issues) or in [#cyberpunk-red on the DM Bank Discord](https://discord.gg/pBnkhnr2da) (when you join, pick the Cyberpunk RED answer in the welcome questions to see the channel). Include your Foundry version, the system version, whether the world is new, your active Modules and the console log (F12).
+Report bugs in this fork on [GitHub Issues](https://github.com/TK-Rin/cyberpunk-red-core-dmrin/issues). Include your Foundry version, the system version, whether the world is new, your active Modules and the console log (F12).
 
-**Please don't report bugs in this fork to The Project Red Team.** They are not responsible for it.
-
-## Support
-
-DM Bank Night City Edition is free. If you'd like to say thanks, you can leave a Tip on [Ko-fi](https://ko-fi.com/dmbank). It doesn't unlock anything.
+**Please don't report bugs in this fork to DM Bank or The Project Red Team.** They are not responsible for it.
 
 ## Credits & License
 
+- **DM Bank Night City Edition** by **DM Bank** ([GitHub](https://github.com/dm-bank-vtt/cyberpunk-red-core-dmbank), [page](https://dm-bank-vtt.com/modules/cyberpunk-red-core-dmbank/)): the Foundry V13–V14 port, the Night City UI, the NET tools, the combat HUD and the README screenshots. This fork starts from DM Bank's source. If you like it, you can thank DM Bank on [Ko-fi](https://ko-fi.com/dmbank).
 - The original system is **Cyberpunk RED Core** by The Project Red Team and contributors: almost everything that makes this system work is their work. See [CREDITS.md](CREDITS.md).
 - Third-party art, icons, maps and fonts: [CREDITS-UPSTREAM.md](CREDITS-UPSTREAM.md) (upstream's v0.92.4 credits, verbatim, plus additions) and [fonts/OFL.txt](fonts/OFL.txt).
-- What DM Bank changed, with dates: [CHANGES-FROM-UPSTREAM.md](CHANGES-FROM-UPSTREAM.md). The copy in each release zip also lists every added, modified and removed file.
-- **Source**: the compendium packs are built from the JSON in [`src/packs/`](src/packs) with `npm ci && npm run pack` (`npm run unpack` goes the other way). `main.css` is edited directly in this fork; its original LESS source is `src/less` at upstream's [`v0.92.4` tag](https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core/-/tree/v0.92.4/src/less).
-- This system is based on upstream v0.92.4. Later upstream fixes are merged by hand, with no fixed schedule.
+- What DM Bank changed from Cyberpunk RED Core, with dates: [CHANGES-FROM-UPSTREAM.md](CHANGES-FROM-UPSTREAM.md). What DM Rin changed from DM Bank: [CHANGELOG.md](CHANGELOG.md).
+- **Source**: the compendium packs are built from the JSON in [`src/packs/`](src/packs) with `npm ci && npm run pack` (`npm run unpack` goes the other way). `main.css` is edited directly; its original LESS source is `src/less` at upstream's [`v0.92.4` tag](https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core/-/tree/v0.92.4/src/less).
 - Licensed under the **GNU General Public License v3**; see [LICENSE](LICENSE).

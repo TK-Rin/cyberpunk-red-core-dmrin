@@ -3,14 +3,14 @@
   "description": "Roll on this rolltable if you roll a triple six result on a damage roll.",
   "displayRoll": true,
   "formula": "1d22",
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/default/Defult_Card_Hand.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/default/Defult_Card_Hand.svg",
   "name": "Tarot Cards",
   "replacement": true,
   "results": [
     {
       "_id": "L6npqNbThMnMfZZH",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/the_fool.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/the_fool.svg",
       "range": [
         1,
         1
@@ -23,7 +23,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461024,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -36,7 +36,7 @@
     {
       "_id": "SZLyraB7aWJoYKRJ",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/the_magician.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/the_magician.svg",
       "range": [
         2,
         2
@@ -49,7 +49,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461025,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -62,7 +62,7 @@
     {
       "_id": "ZJvWbbOa8CUEleml",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/the_high_priestess.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/the_high_priestess.svg",
       "range": [
         3,
         3
@@ -75,7 +75,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461024,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -88,7 +88,7 @@
     {
       "_id": "QnWnZKAtoiskLnnC",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/the_empress.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/the_empress.svg",
       "range": [
         4,
         4
@@ -101,7 +101,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461024,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -114,7 +114,7 @@
     {
       "_id": "OeLTDxbl2vfQqRU4",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/the_emperor.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/the_emperor.svg",
       "range": [
         5,
         5
@@ -127,7 +127,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461023,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -140,7 +140,7 @@
     {
       "_id": "5Kiokw100kS6wnO7",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/the_hierophant.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/the_hierophant.svg",
       "range": [
         6,
         6
@@ -153,7 +153,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461024,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -166,7 +166,7 @@
     {
       "_id": "8tPYFbdWUb2tb3mH",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/the_lovers.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/the_lovers.svg",
       "range": [
         7,
         7
@@ -179,7 +179,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461024,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -192,7 +192,7 @@
     {
       "_id": "3ZRZL6HElAV230kh",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/the_chariot.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/the_chariot.svg",
       "range": [
         8,
         8
@@ -205,7 +205,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461023,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -218,7 +218,7 @@
     {
       "_id": "c2b8pwHJcBrPlA7R",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/strength.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/strength.svg",
       "range": [
         9,
         9
@@ -231,7 +231,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461023,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -244,7 +244,7 @@
     {
       "_id": "cgR7m1zqY6p8iAHf",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/the_hermit.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/the_hermit.svg",
       "range": [
         10,
         10
@@ -257,7 +257,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461024,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -270,7 +270,7 @@
     {
       "_id": "l3QkHHjpK7eSfELK",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/wheel_of_fortune.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/wheel_of_fortune.svg",
       "range": [
         11,
         11
@@ -283,7 +283,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461025,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -296,7 +296,7 @@
     {
       "_id": "gpr9woa5tInDOQp6",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/justice.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/justice.svg",
       "range": [
         12,
         12
@@ -309,7 +309,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461023,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -322,7 +322,7 @@
     {
       "_id": "AHqUFlTLUxZ7e98Z",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/the_hanged_man.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/the_hanged_man.svg",
       "range": [
         13,
         13
@@ -335,7 +335,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461024,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -348,7 +348,7 @@
     {
       "_id": "JKo1C2JaQKA5ZgVm",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/death.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/death.svg",
       "range": [
         14,
         14
@@ -361,7 +361,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461022,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -374,7 +374,7 @@
     {
       "_id": "6qytd47JY58wzRC7",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/temperance.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/temperance.svg",
       "range": [
         15,
         15
@@ -387,7 +387,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461023,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -400,7 +400,7 @@
     {
       "_id": "F89oFwE6dMfsMD6S",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/the_devil.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/the_devil.svg",
       "range": [
         16,
         16
@@ -413,7 +413,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461023,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -426,7 +426,7 @@
     {
       "_id": "ZJIDu9P6j709sOts",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/the_tower.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/the_tower.svg",
       "range": [
         17,
         17
@@ -439,7 +439,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461025,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -452,7 +452,7 @@
     {
       "_id": "8lFguphq59QW4iFS",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/the_star.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/the_star.svg",
       "range": [
         18,
         18
@@ -465,7 +465,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461025,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -478,7 +478,7 @@
     {
       "_id": "ngwa9BzQUaXWzFg6",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/the_moon.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/the_moon.svg",
       "range": [
         19,
         19
@@ -491,7 +491,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461025,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -504,7 +504,7 @@
     {
       "_id": "lRSq7Fcj0dEUqw6X",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/the_sun.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/the_sun.svg",
       "range": [
         20,
         20
@@ -517,7 +517,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461025,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -530,7 +530,7 @@
     {
       "_id": "FMOru43iQbKiAINK",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/judgement.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/judgement.svg",
       "range": [
         21,
         21
@@ -543,7 +543,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461023,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -556,7 +556,7 @@
     {
       "_id": "j6KHwHjrmDpq8Q9O",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/night_city_tarot/the_world.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/night_city_tarot/the_world.svg",
       "range": [
         22,
         22
@@ -569,7 +569,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228461025,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -586,7 +586,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228461025,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

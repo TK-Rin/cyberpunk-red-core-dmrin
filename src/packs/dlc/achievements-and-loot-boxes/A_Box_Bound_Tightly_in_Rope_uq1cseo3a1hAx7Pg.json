@@ -10,7 +10,7 @@
     {
       "_id": "NYIH71JwbuArdM71",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/gear/rope.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/gear/rope.svg",
       "range": [
         1,
         1
@@ -23,7 +23,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460974,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -36,7 +36,7 @@
     {
       "_id": "gEL1jssG8BYFCbEN",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/gear/virtuality_goggles.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/gear/virtuality_goggles.svg",
       "range": [
         2,
         2
@@ -49,13 +49,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460986,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Virtuality Goggles",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_gear.Item.ECoCsPyfIEBCSggM",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_gear.Item.ECoCsPyfIEBCSggM",
       "description": "",
       "flags": {},
       "_key": "!tables.results!uq1cseo3a1hAx7Pg.gEL1jssG8BYFCbEN"
@@ -63,7 +63,7 @@
     {
       "_id": "1xJ62jbSbw9jlhRl",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/gear/grapple_gun.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/gear/grapple_gun.svg",
       "range": [
         3,
         3
@@ -76,13 +76,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460977,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Grapple Gun",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_gear.Item.VrwVUEHuMCGjp8Fi",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_gear.Item.VrwVUEHuMCGjp8Fi",
       "description": "",
       "flags": {},
       "_key": "!tables.results!uq1cseo3a1hAx7Pg.1xJ62jbSbw9jlhRl"
@@ -90,7 +90,7 @@
     {
       "_id": "uMEBOmKCPijSlR7T",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/gear/vial_poison.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/gear/vial_poison.svg",
       "range": [
         4,
         4
@@ -103,13 +103,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460986,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Vial of Poison",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_gear.Item.gaGUmTGViuxZ4mqR",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_gear.Item.gaGUmTGViuxZ4mqR",
       "description": "",
       "flags": {},
       "_key": "!tables.results!uq1cseo3a1hAx7Pg.uMEBOmKCPijSlR7T"
@@ -117,7 +117,7 @@
     {
       "_id": "VQynxqPUN4ABRYGD",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/clothing/generic_jewelry.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/clothing/generic_jewelry.svg",
       "range": [
         5,
         5
@@ -130,13 +130,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460985,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Urban Flash Jewelry",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_clothing.Item.iwf7yiZyvmhW3rPj",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_clothing.Item.iwf7yiZyvmhW3rPj",
       "description": "",
       "flags": {},
       "_key": "!tables.results!uq1cseo3a1hAx7Pg.VQynxqPUN4ABRYGD"
@@ -144,7 +144,7 @@
     {
       "_id": "fQTbhhUcSlRuNsSf",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/the_12_days_of_cybermas/cybermatrix_gang_jazzler.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/the_12_days_of_cybermas/cybermatrix_gang_jazzler.svg",
       "range": [
         6,
         6
@@ -157,13 +157,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460977,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Gang Jazzler",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.dlc_the-12-days-of-cybermas.Item.U8SdGzK5sIdWHaQ1",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.dlc_the-12-days-of-cybermas.Item.U8SdGzK5sIdWHaQ1",
       "description": "",
       "flags": {},
       "_key": "!tables.results!uq1cseo3a1hAx7Pg.fQTbhhUcSlRuNsSf"
@@ -171,7 +171,7 @@
     {
       "_id": "kGYKKrORxH2OxM6Q",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/gear/rope.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/gear/rope.svg",
       "range": [
         1,
         1
@@ -184,13 +184,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460982,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Rope (60m/yd)",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_gear.Item.i0xmIJjhcMKIWJ0M",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_gear.Item.i0xmIJjhcMKIWJ0M",
       "description": "",
       "flags": {},
       "_key": "!tables.results!uq1cseo3a1hAx7Pg.kGYKKrORxH2OxM6Q"
@@ -198,7 +198,7 @@
     {
       "_id": "SZBfy8RDcTLbwCkV",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/ammo/battery.png",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/ammo/battery.png",
       "range": [
         6,
         6
@@ -211,13 +211,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460975,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Battery Pack",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_ammo.Item.MfuoJ69NL1FiP7B8",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_ammo.Item.MfuoJ69NL1FiP7B8",
       "description": "",
       "flags": {},
       "_key": "!tables.results!uq1cseo3a1hAx7Pg.SZBfy8RDcTLbwCkV"
@@ -229,7 +229,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460986,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

@@ -8,8 +8,8 @@
 # first-release date (README, CREDITS and CHANGELOG must agree).
 set -euo pipefail
 
-ID="cyberpunk-red-core-dmbank"
-REPO_URL="https://github.com/dm-bank-vtt/${ID}"
+ID="cyberpunk-red-core-dmrin"
+REPO_URL="https://github.com/TK-Rin/${ID}"
 UPSTREAM_TAG="upstream-v0.92.4"
 MAX_BYTES=$((150 * 1024 * 1024))
 

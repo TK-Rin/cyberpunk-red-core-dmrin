@@ -10,7 +10,7 @@
     {
       "_id": "0OxDAp5vfbStfplq",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/drugs/smash.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/drugs/smash.svg",
       "range": [
         1,
         1
@@ -23,7 +23,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460974,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -36,7 +36,7 @@
     {
       "_id": "qVtkRbxUNz2Mr1GB",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/gear/air_hypo.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/gear/air_hypo.svg",
       "range": [
         2,
         2
@@ -49,13 +49,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460974,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Airhypo",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_gear.Item.Th74cfC87RqEJKAb",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_gear.Item.Th74cfC87RqEJKAb",
       "description": "",
       "flags": {},
       "_key": "!tables.results!zRHyYnlEqNlTA4l5.qVtkRbxUNz2Mr1GB"
@@ -63,7 +63,7 @@
     {
       "_id": "MWZd45k1dIhuy8If",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/default/Default_Cyberware.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/default/Default_Cyberware.svg",
       "range": [
         3,
         3
@@ -76,13 +76,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460975,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Bodyweight AutoInjector",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.dlc_hornets-pharmacy.Item.9rKtuQcxsOmHjKyT",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.dlc_hornets-pharmacy.Item.9rKtuQcxsOmHjKyT",
       "description": "",
       "flags": {},
       "_key": "!tables.results!zRHyYnlEqNlTA4l5.MWZd45k1dIhuy8If"
@@ -90,7 +90,7 @@
     {
       "_id": "Bo75utxjeKLNgn1m",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/black-chrome/airwell.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/black-chrome/airwell.svg",
       "range": [
         4,
         4
@@ -103,13 +103,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460974,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "AirWell 50",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.black-chrome_gear.Item.Ogmb7zTfss6Kz54C",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.black-chrome_gear.Item.Ogmb7zTfss6Kz54C",
       "description": "",
       "flags": {},
       "_key": "!tables.results!zRHyYnlEqNlTA4l5.Bo75utxjeKLNgn1m"
@@ -117,7 +117,7 @@
     {
       "_id": "oFcPdGyZZq79XTja",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/ammo/grenade_poison.png",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/ammo/grenade_poison.png",
       "range": [
         5,
         5
@@ -130,13 +130,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460977,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Grenade (Poison)",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_ammo.Item.OufLzsBG6w0CUp81",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_ammo.Item.OufLzsBG6w0CUp81",
       "description": "",
       "flags": {},
       "_key": "!tables.results!zRHyYnlEqNlTA4l5.oFcPdGyZZq79XTja"
@@ -144,7 +144,7 @@
     {
       "_id": "u8xCSLXpmliqK5eZ",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/black-chrome/tr-4-detonator-fluid.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/black-chrome/tr-4-detonator-fluid.svg",
       "range": [
         6,
         6
@@ -157,13 +157,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460985,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "TR-4 Detonator Fluid",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.black-chrome_weapons.Item.my1ugVO4a5VjJSuH",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.black-chrome_weapons.Item.my1ugVO4a5VjJSuH",
       "description": "",
       "flags": {},
       "_key": "!tables.results!zRHyYnlEqNlTA4l5.u8xCSLXpmliqK5eZ"
@@ -171,7 +171,7 @@
     {
       "_id": "hk0ZG2Yyj1OXXEQE",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/drugs/smash.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/drugs/smash.svg",
       "range": [
         1,
         1
@@ -184,13 +184,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460984,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Smash",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_drugs.Item.PRLDaeBVeMuBBIeO",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_drugs.Item.PRLDaeBVeMuBBIeO",
       "description": "",
       "flags": {},
       "_key": "!tables.results!zRHyYnlEqNlTA4l5.hk0ZG2Yyj1OXXEQE"
@@ -198,7 +198,7 @@
     {
       "_id": "xJR1fxROS011EkKi",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/drugs/black_lace.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/drugs/black_lace.svg",
       "range": [
         2,
         2
@@ -211,13 +211,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460975,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Black Lace",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_drugs.Item.6BM5WFyCyIM8lZib",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_drugs.Item.6BM5WFyCyIM8lZib",
       "description": "",
       "flags": {},
       "_key": "!tables.results!zRHyYnlEqNlTA4l5.xJR1fxROS011EkKi"
@@ -229,7 +229,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460987,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

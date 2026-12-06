@@ -2,14 +2,14 @@
   "_id": "us01uD7Iko8X91G8",
   "effects": [],
   "flags": {
-    "cyberpunk-red-core-dmbank": {
+    "cyberpunk-red-core-dmrin": {
       "_migration": {
         "current": 33,
         "previous": "24"
       }
     }
   },
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/default/cyberdeck.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/default/cyberdeck.svg",
   "name": "Hummingbird",
   "system": {
     "brand": "Raven Microcybernetics",
@@ -51,7 +51,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228461017,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

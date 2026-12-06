@@ -36,9 +36,9 @@ export async function shopCatalog() {
       out.push({ uuid: d.uuid, name: d.name, img: d.img, type: d.type, group, price: Number(d.system.price?.market ?? 0), doc: d });
     }
   };
-  await add("cyberpunk-red-core-dmbank.core_programs", () => true, "programs");
-  await add("cyberpunk-red-core-dmbank.core_upgrades", (d) => d.system.type === "cyberdeck", "hardware");
-  await add("cyberpunk-red-core-dmbank.core_gear", (d) => d.type === "cyberdeck", "decks");
+  await add("cyberpunk-red-core-dmrin.core_programs", () => true, "programs");
+  await add("cyberpunk-red-core-dmrin.core_upgrades", (d) => d.system.type === "cyberdeck", "hardware");
+  await add("cyberpunk-red-core-dmrin.core_gear", (d) => d.type === "cyberdeck", "decks");
   out.sort((a, b) => a.group.localeCompare(b.group) || a.price - b.price || a.name.localeCompare(b.name));
   catalogCache = out;
   return out;

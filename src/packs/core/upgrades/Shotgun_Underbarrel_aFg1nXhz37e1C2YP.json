@@ -2,14 +2,14 @@
   "_id": "aFg1nXhz37e1C2YP",
   "effects": [],
   "flags": {
-    "cyberpunk-red-core-dmbank": {
+    "cyberpunk-red-core-dmrin": {
       "_migration": {
         "current": 33,
         "previous": "24"
       }
     }
   },
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/upgrades/shotgun_underbarrel.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/upgrades/shotgun_underbarrel.svg",
   "name": "Shotgun Underbarrel",
   "system": {
     "ammoVariety": [
@@ -151,7 +151,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460935,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

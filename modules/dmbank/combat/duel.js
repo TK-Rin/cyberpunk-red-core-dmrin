@@ -360,7 +360,7 @@ async function postCard(spec, { hit, atk, def, rolls }) {
     {
       content,
       speaker: ChatMessage.getSpeaker({ actor: game.actors.get(meta.actorId), token: meta.tokenId ? canvas.tokens.get(meta.tokenId)?.document : undefined }),
-      flags: { "cyberpunk-red-core-dmbank": { dmbAttack: { ...meta, hit } } },
+      flags: { "cyberpunk-red-core-dmrin": { dmbAttack: { ...meta, hit } } },
     },
     spec.rollMode
   );
@@ -368,7 +368,7 @@ async function postCard(spec, { hit, atk, def, rolls }) {
 }
 
 async function onDamageClick(message, btn) {
-  const meta = message.flags?.["cyberpunk-red-core-dmbank"]?.dmbAttack;
+  const meta = message.flags?.["cyberpunk-red-core-dmrin"]?.dmbAttack;
   if (!meta?.damage) return;
   if (!game.user.isGM && message.author?.id !== game.user.id) {
     ui.notifications.warn(T("Only the attacker or the GM can roll this damage."));
@@ -394,7 +394,7 @@ async function onDamageClick(message, btn) {
     content,
     rolls: [roll],
     speaker: message.speaker,
-    flags: { "cyberpunk-red-core-dmbank": { dmbDamage: { total, bonus, targetTokenId: meta.targetTokenId ?? null, sceneId: meta.sceneId ?? canvas.scene?.id } } },
+    flags: { "cyberpunk-red-core-dmrin": { dmbDamage: { total, bonus, targetTokenId: meta.targetTokenId ?? null, sceneId: meta.sceneId ?? canvas.scene?.id } } },
   };
   if (message.whisper?.length) data.whisper = message.whisper;
   if (message.blind) data.blind = true;
@@ -404,7 +404,7 @@ async function onDamageClick(message, btn) {
 /** GM: push the rolled damage through the target's armor with the system's own damage code. */
 async function onApplyClick(message, loc) {
   if (!game.user.isGM) return;
-  const info = message.flags?.["cyberpunk-red-core-dmbank"]?.dmbDamage;
+  const info = message.flags?.["cyberpunk-red-core-dmrin"]?.dmbDamage;
   if (!info?.targetTokenId) return;
   const scene = game.scenes.get(info.sceneId) ?? canvas.scene;
   const actor = scene?.tokens.get(info.targetTokenId)?.actor;

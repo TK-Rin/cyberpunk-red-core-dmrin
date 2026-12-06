@@ -6,7 +6,7 @@
  *  - QUICK USE: 4 slots for drugs, grenades, gear...
  * Weapon buttons click the system's own (hidden) Fight tab controls, so every roll,
  * fire mode and reload rule works exactly like the original sheet.
- * Slot choices live in the actor flag `flags.cyberpunk-red-core-dmbank.loadout`.
+ * Slot choices live in the actor flag `flags.cyberpunk-red-core-dmrin.loadout`.
  */
 import { NC_SCOPE, isNightCity, ncSetting } from "./util.js";
 import CPR from "../system/config.js";

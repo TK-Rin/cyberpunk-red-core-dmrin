@@ -52,7 +52,7 @@
         <li class="flexrow" data-index="{{i}}">
           <div class="change-key" data-index="{{i}}">
             <span class="form-fields effect-key-category" data-index="{{i}}">
-              <select class="key-cat" name="flags.cyberpunk-red-core-dmbank.changes.cats.{{i}}">
+              <select class="key-cat" name="flags.cyberpunk-red-core-dmrin.changes.cats.{{i}}">
                 {{selectOptions (cprFindConfigObj "activeEffectCategories") selected=change.category localize=true}}
               </select>
             </span>
@@ -75,10 +75,10 @@
             {{/unless}}
           </div>
           <div class="situational">
-            <input name="flags.cyberpunk-red-core-dmbank.changes.situational.{{i}}.isSituational" type="checkbox" data-index="{{i}}" {{checked change.isSituational}} {{disabled (cprCompare change.category "===" "stat")}}/>
+            <input name="flags.cyberpunk-red-core-dmrin.changes.situational.{{i}}.isSituational" type="checkbox" data-index="{{i}}" {{checked change.isSituational}} {{disabled (cprCompare change.category "===" "stat")}}/>
           </div>
           <div class="on-by-default">
-            <input name="flags.cyberpunk-red-core-dmbank.changes.situational.{{i}}.onByDefault" type="checkbox" data-index="{{i}}" {{checked change.onByDefault}} {{#unless change.isSituational}}disabled{{/unless}} {{disabled (cprCompare change.category "===" "stat")}}/>
+            <input name="flags.cyberpunk-red-core-dmrin.changes.situational.{{i}}.onByDefault" type="checkbox" data-index="{{i}}" {{checked change.onByDefault}} {{#unless change.isSituational}}disabled{{/unless}} {{disabled (cprCompare change.category "===" "stat")}}/>
           </div>
           <div class="change-actions">
             <a class="effect-change-control" data-action="cprDeleteChange" data-index="{{i}}"><i class="fas fa-trash-can"></i></a>

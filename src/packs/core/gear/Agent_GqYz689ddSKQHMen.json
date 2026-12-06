@@ -12,7 +12,7 @@
         "expired": false
       },
       "flags": {
-        "cyberpunk-red-core-dmbank": {
+        "cyberpunk-red-core-dmrin": {
           "changes": {
             "cats": {
               "0": "skill",
@@ -31,7 +31,7 @@
           }
         }
       },
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/gear/agent.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/gear/agent.svg",
       "name": "Agent",
       "statuses": [],
       "system": {
@@ -58,7 +58,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460885,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -73,14 +73,14 @@
     }
   ],
   "flags": {
-    "cyberpunk-red-core-dmbank": {
+    "cyberpunk-red-core-dmrin": {
       "_migration": {
         "current": 33,
         "previous": "24"
       }
     }
   },
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/gear/agent.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/gear/agent.svg",
   "name": "Agent",
   "system": {
     "amount": 1,
@@ -122,7 +122,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460886,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

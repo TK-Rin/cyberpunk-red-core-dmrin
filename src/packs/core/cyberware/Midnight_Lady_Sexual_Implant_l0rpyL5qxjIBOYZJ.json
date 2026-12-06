@@ -2,14 +2,14 @@
   "_id": "l0rpyL5qxjIBOYZJ",
   "effects": [],
   "flags": {
-    "cyberpunk-red-core-dmbank": {
+    "cyberpunk-red-core-dmrin": {
       "_migration": {
         "current": 33,
         "previous": "24"
       }
     }
   },
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/cyberware/midnight_lady.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/cyberware/midnight_lady.svg",
   "name": "Midnight Lady Sexual Implant",
   "system": {
     "ammoVariety": [],
@@ -80,7 +80,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460855,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

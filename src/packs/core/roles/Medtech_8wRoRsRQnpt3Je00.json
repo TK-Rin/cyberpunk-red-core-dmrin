@@ -2,14 +2,14 @@
   "_id": "8wRoRsRQnpt3Je00",
   "effects": [],
   "flags": {
-    "cyberpunk-red-core-dmbank": {
+    "cyberpunk-red-core-dmrin": {
       "_migration": {
         "current": 38,
         "previous": "33"
       }
     }
   },
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/default/Default_Role.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/default/Default_Role.svg",
   "name": "Medtech",
   "system": {
     "abilities": [
@@ -106,7 +106,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460900,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

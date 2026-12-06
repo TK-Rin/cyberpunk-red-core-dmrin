@@ -12,7 +12,7 @@
         "expired": false
       },
       "flags": {
-        "cyberpunk-red-core-dmbank": {
+        "cyberpunk-red-core-dmrin": {
           "changes": {
             "cats": {
               "0": "stat"
@@ -26,7 +26,7 @@
           }
         }
       },
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/status/boost.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/status/boost.svg",
       "name": "Boost Primary",
       "statuses": [],
       "system": {
@@ -47,7 +47,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460882,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -71,7 +71,7 @@
         "expired": false
       },
       "flags": {
-        "cyberpunk-red-core-dmbank": {
+        "cyberpunk-red-core-dmrin": {
           "changes": {
             "cats": {
               "0": "stat"
@@ -85,7 +85,7 @@
           }
         }
       },
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/status/boost_addiction.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/status/boost_addiction.svg",
       "name": "Boost Addiction",
       "statuses": [],
       "system": {
@@ -106,7 +106,7 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460881,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -121,14 +121,14 @@
     }
   ],
   "flags": {
-    "cyberpunk-red-core-dmbank": {
+    "cyberpunk-red-core-dmrin": {
       "_migration": {
         "current": 33,
         "previous": "24"
       }
     }
   },
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/drugs/boost.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/drugs/boost.svg",
   "name": "Boost",
   "system": {
     "amount": 1,
@@ -160,7 +160,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460880,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

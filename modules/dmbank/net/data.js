@@ -128,7 +128,7 @@ export function floorFromText(text) {
 /** Random architecture using the system's own NET roll tables (core book procedure). */
 export async function generateArchitecture(difficulty = "standard") {
   const diff = DIFFICULTY[difficulty] ?? DIFFICULTY.standard;
-  const pack = game.packs.get("cyberpunk-red-core-dmbank.internal_net-rolltables");
+  const pack = game.packs.get("cyberpunk-red-core-dmrin.internal_net-rolltables");
   const tables = pack ? await pack.getDocuments() : [];
   const lobby = tables.find((t) => t.name.startsWith("First Two Floors"));
   const body = tables.find((t) => t.name === diff.table);

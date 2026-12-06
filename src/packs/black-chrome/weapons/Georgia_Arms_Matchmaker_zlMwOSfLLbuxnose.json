@@ -2,14 +2,14 @@
   "_id": "zlMwOSfLLbuxnose",
   "effects": [],
   "flags": {
-    "cyberpunk-red-core-dmbank": {
+    "cyberpunk-red-core-dmrin": {
       "_migration": {
         "current": 33,
         "previous": "24"
       }
     }
   },
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/weapons/Shotgun_poor.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/weapons/Shotgun_poor.svg",
   "name": "Georgia Arms Matchmaker",
   "system": {
     "ammoVariety": [
@@ -77,7 +77,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460780,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

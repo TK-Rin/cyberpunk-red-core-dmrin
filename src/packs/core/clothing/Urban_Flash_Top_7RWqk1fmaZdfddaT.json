@@ -2,14 +2,14 @@
   "_id": "7RWqk1fmaZdfddaT",
   "effects": [],
   "flags": {
-    "cyberpunk-red-core-dmbank": {
+    "cyberpunk-red-core-dmrin": {
       "_migration": {
         "current": 33,
         "previous": "24"
       }
     }
   },
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/clothing/generic_top.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/clothing/generic_top.svg",
   "name": "Urban Flash Top",
   "system": {
     "amount": 1,
@@ -53,7 +53,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460829,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

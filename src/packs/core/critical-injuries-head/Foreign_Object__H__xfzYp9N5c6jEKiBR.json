@@ -2,14 +2,14 @@
   "_id": "xfzYp9N5c6jEKiBR",
   "effects": [],
   "flags": {
-    "cyberpunk-red-core-dmbank": {
+    "cyberpunk-red-core-dmrin": {
       "_migration": {
         "current": 33,
         "previous": "24"
       }
     }
   },
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/critical_injuries/foreign_object_head.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/critical_injuries/foreign_object_head.svg",
   "name": "Foreign Object (H)",
   "system": {
     "deathSaveIncrease": false,
@@ -42,7 +42,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460835,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

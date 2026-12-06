@@ -10,7 +10,7 @@
     {
       "_id": "eSMmjYuRfPdHRHK2",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/black-chrome/utility-tomahawk.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/black-chrome/utility-tomahawk.svg",
       "range": [
         1,
         1
@@ -23,13 +23,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460986,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Utility Tomahawk",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.black-chrome_weapons.Item.1VndXRKaCuKQp49H",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.black-chrome_weapons.Item.1VndXRKaCuKQp49H",
       "description": "",
       "flags": {},
       "_key": "!tables.results!WmWdGRlhzhA2ZcmV.eSMmjYuRfPdHRHK2"
@@ -37,7 +37,7 @@
     {
       "_id": "NAW6SeAGHYRp9Qgx",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/must_have_cyberware_deals/holo_projector_palm.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/must_have_cyberware_deals/holo_projector_palm.svg",
       "range": [
         2,
         2
@@ -50,13 +50,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460978,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Holo Projector Palm",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.dlc_must-have-cyberware-deals.Item.ViH7d2nQAg0dLQuD",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.dlc_must-have-cyberware-deals.Item.ViH7d2nQAg0dLQuD",
       "description": "",
       "flags": {},
       "_key": "!tables.results!WmWdGRlhzhA2ZcmV.NAW6SeAGHYRp9Qgx"
@@ -64,7 +64,7 @@
     {
       "_id": "XFxM9lyMYSCxHQqS",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/gear/tech_tool.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/gear/tech_tool.svg",
       "range": [
         3,
         3
@@ -77,13 +77,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460985,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Techtool",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_gear.Item.GPgc2QczR4H1rYPj",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_gear.Item.GPgc2QczR4H1rYPj",
       "description": "",
       "flags": {},
       "_key": "!tables.results!WmWdGRlhzhA2ZcmV.XFxM9lyMYSCxHQqS"
@@ -91,7 +91,7 @@
     {
       "_id": "ALhnacS6Hjr3pHNH",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/gear/audio_recorder.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/gear/audio_recorder.svg",
       "range": [
         4,
         4
@@ -104,13 +104,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460975,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Audio Recorder",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_gear.Item.Lo7rXsc5ToQf2KlN",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_gear.Item.Lo7rXsc5ToQf2KlN",
       "description": "",
       "flags": {},
       "_key": "!tables.results!WmWdGRlhzhA2ZcmV.ALhnacS6Hjr3pHNH"
@@ -118,7 +118,7 @@
     {
       "_id": "ye7viJCwPjZqFjih",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/ammo/grenade_armorpiercing.png",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/ammo/grenade_armorpiercing.png",
       "range": [
         5,
         5
@@ -131,13 +131,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460977,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Grenade (Armor-Piercing)",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_ammo.Item.tivSfxqoNYnBlNah",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_ammo.Item.tivSfxqoNYnBlNah",
       "description": "",
       "flags": {},
       "_key": "!tables.results!WmWdGRlhzhA2ZcmV.ye7viJCwPjZqFjih"
@@ -145,7 +145,7 @@
     {
       "_id": "YPH6EdW6lvbn2VLj",
       "drawn": false,
-      "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/cyberware/techscanner.svg",
+      "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/cyberware/techscanner.svg",
       "range": [
         6,
         6
@@ -158,13 +158,13 @@
         "lastModifiedBy": "00CPRCBuildBot00",
         "modifiedTime": 1775228460985,
         "systemVersion": "v0.92.4",
-        "systemId": "cyberpunk-red-core-dmbank",
+        "systemId": "cyberpunk-red-core-dmrin",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
       "name": "Techscanner",
-      "documentUuid": "Compendium.cyberpunk-red-core-dmbank.core_cyberware.Item.2EvWIW0HXwoBK6xq",
+      "documentUuid": "Compendium.cyberpunk-red-core-dmrin.core_cyberware.Item.2EvWIW0HXwoBK6xq",
       "description": "",
       "flags": {},
       "_key": "!tables.results!WmWdGRlhzhA2ZcmV.YPH6EdW6lvbn2VLj"
@@ -176,7 +176,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460988,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

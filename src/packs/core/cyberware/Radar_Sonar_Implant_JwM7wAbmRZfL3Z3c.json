@@ -2,14 +2,14 @@
   "_id": "JwM7wAbmRZfL3Z3c",
   "effects": [],
   "flags": {
-    "cyberpunk-red-core-dmbank": {
+    "cyberpunk-red-core-dmrin": {
       "_migration": {
         "current": 33,
         "previous": "24"
       }
     }
   },
-  "img": "systems/cyberpunk-red-core-dmbank/icons/compendium/cyberware/radar_sonar_implant.svg",
+  "img": "systems/cyberpunk-red-core-dmrin/icons/compendium/cyberware/radar_sonar_implant.svg",
   "name": "Radar/Sonar Implant",
   "system": {
     "ammoVariety": [],
@@ -80,7 +80,7 @@
     "lastModifiedBy": "00CPRCBuildBot00",
     "modifiedTime": 1775228460859,
     "systemVersion": "v0.92.4",
-    "systemId": "cyberpunk-red-core-dmbank",
+    "systemId": "cyberpunk-red-core-dmrin",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null
