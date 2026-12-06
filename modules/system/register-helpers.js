@@ -1062,6 +1062,14 @@ export default function registerHandlebarsHelpers() {
    * @return {String} - the name of the skill or stat being changed
    */
   Handlebars.registerHelper("cprGetChangeNameByKey", (doc, cat, key) => {
+    // Effects made outside the effect sheet (core config, macros, modules) may have no
+    // category flag: find the key's category, or show the raw key, instead of failing.
+    if (!cat && typeof doc?.getFlag !== "function") {
+      const found = Object.entries(CPR.activeEffectKeys).find(
+        ([, keys]) => key in keys
+      );
+      return found ? SystemUtils.Localize(found[1][key]) : key || "???";
+    }
     if (!cat) {
       // There's a split second when this is updating that the sheet may
       // refresh showing ??? and throwing a console error when these are

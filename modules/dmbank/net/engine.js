@@ -190,7 +190,16 @@ async function debuffEffect(S, label, keys, amount, icon) {
   try {
     const { default: CPRActiveEffect } = await import("../../cpr-active-effect.js");
     const changes = keys.map((key) => CPRActiveEffect.buildChange({ key, value: String(-amount), mode: 2 }));
-    const data = { name: `${label} (NET, 1 hr)`, img: icon, duration: { seconds: 3600 }, origin: actor.uuid };
+    // The sheet labels each change by its CPR key category (flags.<system>.changes.cats.<index>);
+    // without it the actor sheet fails to render.
+    const cats = Object.fromEntries(keys.map((key, i) => [i, "stat"]));
+    const data = {
+      name: `${label} (NET, 1 hr)`,
+      img: icon,
+      duration: { seconds: 3600 },
+      origin: actor.uuid,
+      flags: { [game.system.id]: { changes: { cats } } },
+    };
     if (game.release.generation >= 14) data.system = { changes };
     else data.changes = changes;
     await actor.createEmbeddedDocuments("ActiveEffect", [data]);
