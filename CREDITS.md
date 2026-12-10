@@ -1,7 +1,7 @@
 # Credits & License
 
 ## DM Rin Night City Edition
-DM Rin Night City Edition (`cyberpunk-red-core-dmrin`) is DM Rin's fork of
+DM Rin Night City Edition (`cyberpunk-red-core-dmrin`, first release 2026-12-11) is DM Rin's fork of
 **DM Bank Night City Edition** by **DM Bank** (https://github.com/dm-bank-vtt/cyberpunk-red-core-dmbank).
 It starts from DM Bank's source; the V13–V14 port, the Night City UI and everything described in the
 DM Bank sections below are DM Bank's work. DM Rin's changes are listed in `CHANGELOG.md`.

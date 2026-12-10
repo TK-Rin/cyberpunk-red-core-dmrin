@@ -4,7 +4,33 @@ All notable changes to DM Rin Night City Edition are listed here, followed by DM
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 The in-game changelog compendium is upstream's and is not updated for this fork.
 
-## DM Rin - Unreleased
+## 1.0.0 - 2026-12-11
+
+First release of DM Rin Night City Edition. Page numbers refer to the Cyberpunk RED Core Rulebook.
+
+### Added
+
+- Rules helpers: Stabilize and Rest (p.222-223), spend IP on skills and Role Abilities (p.413), Multiclassing (p.144), Maker and Pharma Role helpers (p.148-150), monthly upkeep (p.378), Hazards (p.180-182), BLAST areas for explosives with a hit/miss landing spot (p.174), cover HP by material (p.182), ripperdoc surgery roll (p.226).
+- Night Market generator on the book's d100 tables (p.338-340), and a Night Market window in the NET MARKET style that the GM can open to players.
+- Cyberware: left and right panels for arms, legs, eyes and ears, a totals strip, a lock-on highlight, and worn housings (Battleglove, Smart Gloves) whose options cause no Humanity Loss (house rule).
+- NET: several Netrunners in one run, Demons (p.213) with optional automatic turns, a deck rack with one tab per owned cyberdeck, and player jack-in on architectures the GM opens to them.
+- Calendar panel with events, time that moves with combat rounds and rest/travel buttons, Foundry world time that follows the scene clock, and a switch to hide the clock for everyone.
+- A new default mook sheet (COMBAT stat block plus the character panes) and a restyled classic mook sheet.
+- Sheet HUD bars and stat pips, animated DV range rings and highlights.
+
+### Changed
+
+- Moving between floors in a NET Architecture costs no NET Action (p.199).
+- Meeting Black ICE rolls Interface + Speed; if the ICE wins its effect hits at once; anti-program Black ICE attacks a Program's DEF; Kraken and Hellhound timing follow p.205-207. Skunk costs 500eb.
+- Falling with two Cyberlegs, Pharma once-per-day limits, aimed-shot texts now follow the book.
+- Bigger fire-mode buttons on the combat HUD.
+
+### Fixed
+
+- Armor SP did not drop when PCs or mooks took damage.
+- Mouse-wheel scrolling on sheets and long item tabs; the skill hover icon (Font Awesome 7).
+
+## DM Rin - before 1.0.0
 
 ### Based on
 
@@ -22,7 +48,7 @@ The in-game changelog compendium is upstream's and is not updated for this fork.
 
 # DM Bank Night City Edition
 
-## 1.0.0 - 2026-11-24
+## DM Bank 1.0.0 - 2026-11-24
 
 ### Based on
 

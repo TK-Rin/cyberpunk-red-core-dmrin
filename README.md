@@ -8,7 +8,7 @@ DM Rin Night City Edition is a personal fork of **[DM Bank Night City Edition](h
 >
 > This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED. Cyberpunk is a registered trademark of CD PROJEKT S.A.
 >
-> This is an unofficial fork of DM Bank Night City Edition (https://github.com/dm-bank-vtt/cyberpunk-red-core-dmbank), which is an unofficial fork of Cyberpunk RED Core v0.92.4 by The Project Red Team (https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core). It is not affiliated with or endorsed by DM Bank or The Project Red Team. Licensed under the GNU GPL v3; see [LICENSE](LICENSE). Third-party art, icons, maps and fonts are credited in [CREDITS-UPSTREAM.md](CREDITS-UPSTREAM.md) under their own terms. You need the Cyberpunk RED core rulebook to play.
+> DM Rin Night City Edition, first release 2026-12-11. This is an unofficial fork of DM Bank Night City Edition (https://github.com/dm-bank-vtt/cyberpunk-red-core-dmbank), which is an unofficial fork of Cyberpunk RED Core v0.92.4 by The Project Red Team (https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core). It is not affiliated with or endorsed by DM Bank or The Project Red Team. Licensed under the GNU GPL v3; see [LICENSE](LICENSE). Third-party art, icons, maps and fonts are credited in [CREDITS-UPSTREAM.md](CREDITS-UPSTREAM.md) under their own terms. You need the Cyberpunk RED core rulebook to play.
 
 ![DM Bank Night City Edition](https://dm-bank-vtt.com/media/cyberpunk-red-core-dmbank/banner-1.webp)
 

@@ -30,7 +30,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" build/system.json build/system.zip \
-            --title "DM Bank Night City Edition ${GITHUB_REF_NAME#v}" \
+            --title "DM Rin Night City Edition ${GITHUB_REF_NAME#v}" \
             --notes-file build/notes.md \
             --latest \
             --verify-tag
