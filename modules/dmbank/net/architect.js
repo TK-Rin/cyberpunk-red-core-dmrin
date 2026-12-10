@@ -36,11 +36,11 @@ class NetArchitect extends NetWindow {
     const S = getState();
     const live = S?.active;
     if (!draft) draft = live ? foundry.utils.deepClone(S.arch) : presetToArch(builtinPresets()[1]);
-    if (!launchCfg) launchCfg = { actorId: "", controllers: null, opts: { dvHidden: true, gmConfirm: false, autoIce: false, showAll: true } };
+    if (!launchCfg) launchCfg = { actorId: "", controllers: null, opts: { dvHidden: true, gmConfirm: false, autoIce: false, autoDemon: false, showAll: true } };
 
     const lib = [
       ...builtinPresets().map((p) => `<a class="nca-lib" data-a="preset" data-id="${p.id}"><i class="fas fa-cube"></i><span>${esc(p.name)}</span><small>${DIFFICULTY[p.difficulty].label} · ${p.floors.length} FL</small></a>`),
-      ...savedPresets().map((p) => `<a class="nca-lib saved ${draft.presetId === p.id ? "on" : ""}" data-a="saved" data-id="${p.id}"><i class="fas fa-floppy-disk"></i><span>${esc(p.name)}</span><small>SAVED · ${p.floors.length} FL</small><i class="fas fa-xmark nca-del" data-a="delPreset" data-id="${p.id}"></i></a>`),
+      ...savedPresets().map((p) => `<a class="nca-lib saved ${draft.presetId === p.id ? "on" : ""}" data-a="saved" data-id="${p.id}"><i class="fas fa-floppy-disk"></i><span>${esc(p.name)}</span><small>SAVED · ${p.floors.length} FL${p.playerOk ? " · PLAYERS" : ""}</small><i class="fas ${p.playerOk ? "fa-user-check on" : "fa-user-lock"} nca-pok" data-a="playerOk" data-id="${p.id}" data-tooltip="${p.playerOk ? "Players may jack in here themselves (NET DECK > JACK IN). Click to lock" : "GM only. Click to let players jack in here themselves"}"></i><i class="fas fa-xmark nca-del" data-a="delPreset" data-id="${p.id}"></i></a>`),
       ...game.items.filter((i) => i.type === "netarch").map((i) => `<a class="nca-lib item" data-a="item" data-id="${i.id}"><i class="fas fa-network-wired"></i><span>${esc(i.name)}</span><small>WORLD ITEM</small></a>`),
     ].join("");
 
@@ -118,10 +118,11 @@ class NetArchitect extends NetWindow {
           <div class="nca-h">WHO CAN CONTROL</div>
           <div class="nca-users">${game.users.filter((u) => !u.isGM).map((u) => `<a class="nca-tog ${controllers.includes(u.id) ? "on" : ""}" data-a="user" data-id="${u.id}"><i class="fas fa-gamepad"></i> ${esc(u.name)}</a>`).join("") || '<span class="nca-dim">No players</span>'}</div>
           <div class="nca-h">OPTIONS</div>
-          <div class="nca-opts">${tg("dvHidden", "Hide DV from players")}${tg("gmConfirm", "GM confirms every result")}${tg("autoIce", "Black ICE acts automatically")}${tg("showAll", "Everyone sees the run")}</div>
+          <div class="nca-opts">${tg("dvHidden", "Hide DV from players")}${tg("gmConfirm", "GM confirms every result")}${tg("autoIce", "Black ICE acts automatically")}${tg("autoDemon", "Demons act automatically")}${tg("showAll", "Everyone sees the run")}</div>
           <div class="nca-note"><i class="fas fa-circle-info"></i> If the runner is in a started combat, the run follows the turn order. Otherwise it is a free run.</div>
           <div class="nca-actions">
             ${live ? `<a class="nca-btn" data-a="apply"><i class="fas fa-rotate"></i> APPLY TO LIVE RUN</a>` : ""}
+            ${live ? `<a class="nca-btn" data-a="join" data-tooltip="Jack this Netrunner into the live run too (they start on floor 1)"><i class="fas fa-user-plus"></i> ADD TO LIVE RUN</a>` : ""}
             <a class="nca-btn nca-go" data-a="launch"><i class="fas fa-plug"></i> ${live ? "RESTART RUN" : "JACK IN"}</a>
           </div>
         </aside>
@@ -138,6 +139,12 @@ class NetArchitect extends NetWindow {
         const src = savedPresets().find((p) => p.id === el.dataset.id);
         draft = cloneArch(src);
         draft.presetId = src.id;
+        break;
+      }
+      case "playerOk": {
+        // DM Rin: players may start (or join) a run on this saved architecture from their NET DECK.
+        const list = savedPresets().map((p) => (p.id === el.dataset.id ? { ...p, playerOk: !p.playerOk } : p));
+        await game.settings.set(NC_SCOPE, PRESETS_KEY, list);
         break;
       }
       case "delPreset": {
@@ -216,6 +223,15 @@ class NetArchitect extends NetWindow {
         return;
       case "launch":
         return this.launch();
+      case "join": {
+        // DM Rin: several Netrunners in one run.
+        const runner = game.actors.get(launchCfg.actorId);
+        if (!runner) return ui.notifications.warn("Pick a Netrunner.");
+        const controllers = launchCfg.controllers ?? game.users.filter((u) => !u.isGM && runner.testUserPermission(u, "OWNER")).map((u) => u.id);
+        request("gm.join", { actorId: runner.id, controllers });
+        ui.notifications.info(`NET RUN: ${runner.name} joins the run`);
+        return;
+      }
       default:
         return;
     }

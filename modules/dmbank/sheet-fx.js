@@ -64,8 +64,23 @@ function decorate(app, element) {
   if (ncSetting("sheetTilt") && !content.dataset.ncTilt) {
     content.dataset.ncTilt = "1";
     let frame = null;
+    let flatUntil = 0;
+    // DM Rin: flatten the tilt while the wheel scrolls (Chrome loses wheel events in 3D-transformed lists).
+    content.addEventListener(
+      "wheel",
+      () => {
+        const form = content.querySelector(":scope > form");
+        if (!form) return;
+        form.classList.add("nc-flat");
+        flatUntil = Date.now() + 600;
+        setTimeout(() => {
+          if (Date.now() >= flatUntil) form.classList.remove("nc-flat");
+        }, 650);
+      },
+      { capture: true, passive: true },
+    );
     content.addEventListener("mousemove", (event) => {
-      if (frame) return;
+      if (frame || Date.now() < flatUntil) return;
       frame = requestAnimationFrame(() => {
         frame = null;
         const form = content.querySelector(":scope > form");

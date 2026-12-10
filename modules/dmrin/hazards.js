@@ -29,6 +29,11 @@ function selectedActors() {
   return canvas.tokens?.controlled.filter((t) => types.includes(t.actor?.type)).map((t) => t.actor) ?? [];
 }
 
+/** Two installed foundational Cyberlegs (Core p.181: no falling damage up to 30 m). */
+function cyberlegCount(actor) {
+  return actor.items.filter((i) => i.type === "cyberware" && i.system.type === "cyberLeg" && i.system.isFoundational && i.system.isInstalled).length;
+}
+
 async function rollFor(actor, hazard, meters) {
   let formula = hazard.formula;
   if (formula === "@body") formula = String(Number(actor.system.stats.body.value || 0));
@@ -73,6 +78,10 @@ async function runHazard() {
   const meters = Number(pick.meters) || 0;
   const lines = [];
   for (const actor of actors) {
+    if (hazard.formula === "fall" && meters <= 30 && cyberlegCount(actor) >= 2) {
+      lines.push(`${esc(actor.name)}: two Cyberlegs, no damage and no Broken Leg (falls up to 30 m)`);
+      continue;
+    }
     const roll = await rollFor(actor, hazard, meters);
     if (!roll) {
       lines.push(`${esc(actor.name)}: under 10 m, no damage`);

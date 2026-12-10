@@ -87,11 +87,30 @@ function dvColor(dv, best) {
   return (c[0] << 16) + (c[1] << 8) + c[2];
 }
 
+let tick = null;
+
 export function clearRings() {
+  if (tick) {
+    canvas.app?.ticker.remove(tick);
+    tick = null;
+  }
   if (layer) {
     layer.destroy({ children: true });
     layer = null;
   }
+}
+
+/** DM Rin: dashed arc ring (a broken HUD circle). */
+function dashedRing(radius, col, { dashes = 24, fill = 0.55, width = 2, alpha = 0.9 } = {}) {
+  const g = new PIXI.Graphics();
+  const step = (Math.PI * 2) / dashes;
+  for (let i = 0; i < dashes; i++) {
+    g.lineStyle(width, col, alpha);
+    const a0 = i * step;
+    g.moveTo(Math.cos(a0) * radius, Math.sin(a0) * radius);
+    g.arc(0, 0, radius, a0, a0 + step * fill);
+  }
+  return g;
 }
 
 /** Draw DV bands around a token. Rings stop at the weapon's maximum range. */
@@ -134,6 +153,65 @@ export function drawRings(token, key) {
     inner = outer;
   });
   labels.forEach((l) => layer.addChild(l));
+
+  // DM Rin: animation. Rings boot outwards, dashed arcs spin (alternating), a radar sweep turns
+  // and a pulse runs out to max range. Labels stay still so they stay readable.
+  const max = inner;
+  const fx = new PIXI.Container();
+  fx.position.set(x, y);
+  layer.addChildAt(fx, 1);
+  const spinners = [];
+  let r0 = 0;
+  t.dv.forEach((dv, i) => {
+    if (dv == null) return;
+    const outer = BANDS[i] * pxPerMetre;
+    const ring = dashedRing(outer - 4, dvColor(dv, best), { dashes: Math.max(12, Math.round(outer / 14)), width: dv === best ? 3 : 2, alpha: dv === best ? 0.9 : 0.55 });
+    ring.speed = (i % 2 ? -1 : 1) * (0.25 + 0.06 * i);
+    fx.addChild(ring);
+    spinners.push(ring);
+    r0 = outer;
+  });
+  const sweep = new PIXI.Graphics();
+  const slices = 18;
+  for (let k = 0; k < slices; k++) {
+    sweep.beginFill(0x3ef2ff, 0.12 * (1 - k / slices));
+    sweep.moveTo(0, 0);
+    sweep.arc(0, 0, max, -k * 0.035, -(k + 1) * 0.035, true);
+    sweep.lineTo(0, 0);
+    sweep.endFill();
+  }
+  sweep.lineStyle(2, 0x3ef2ff, 0.8);
+  sweep.moveTo(0, 0);
+  sweep.lineTo(max, 0);
+  fx.addChildAt(sweep, 0);
+  const pulse = new PIXI.Graphics();
+  fx.addChild(pulse);
+  const core = new PIXI.Graphics();
+  fx.addChild(core);
+  layer.alpha = 0;
+  let age = 0;
+  tick = (delta) => {
+    if (!layer || layer.destroyed) return;
+    const dt = (canvas.app?.ticker.deltaMS ?? 16) / 1000;
+    age += dt;
+    const boot = Math.min(1, age / 0.45);
+    const ease = 1 - Math.pow(1 - boot, 3);
+    layer.alpha = ease;
+    g.scale.set(ease);
+    g.position.set(x * (1 - ease), y * (1 - ease));
+    fx.scale.set(ease);
+    for (const r of spinners) r.rotation += r.speed * dt;
+    sweep.rotation += 1.6 * dt;
+    const p = (age % 2.2) / 2.2;
+    pulse.clear();
+    pulse.lineStyle(3, 0x3ef2ff, 0.7 * (1 - p));
+    pulse.drawCircle(0, 0, Math.max(1, p * max));
+    const beat = 0.5 + 0.5 * Math.sin(age * 6);
+    core.clear();
+    core.lineStyle(2, 0xff2a3d, 0.6 + 0.4 * beat);
+    core.drawCircle(0, 0, 10 + beat * 4);
+  };
+  canvas.app.ticker.add(tick);
   (canvas.interface ?? canvas.controls ?? canvas.stage).addChild(layer);
 }
 

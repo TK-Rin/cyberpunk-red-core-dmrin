@@ -55,7 +55,49 @@ export function registerSocket() {
 }
 
 async function save(S) {
+  if (S?.active) storeRunner(S);
   await game.settings.set(NC_SCOPE, STATE_KEY, S);
+}
+
+/* ------------------------------------------------------------------ */
+/* DM Rin: several Netrunners in one run                               */
+/* The runner whose turn it is lives in the top-level fields (so all    */
+/* the rules code keeps working); the others wait in S.runners.         */
+/* ------------------------------------------------------------------ */
+
+const RUNNER_KEYS = ["actorId", "controllers", "pos", "deepest", "turn", "actions", "interface", "engaged", "met", "ambush", "usedOnce", "status", "phase", "fresh"];
+
+function packRunner(S) {
+  const r = {};
+  for (const k of RUNNER_KEYS) if (S[k] !== undefined) r[k] = foundry.utils.deepClone(S[k]);
+  return r;
+}
+
+function storeRunner(S) {
+  S.runners ??= [];
+  S.cur ??= 0;
+  S.runners[S.cur] = packRunner(S);
+}
+
+function loadRunner(S, index, { keepCurrent = true } = {}) {
+  if (keepCurrent) storeRunner(S);
+  const r = S.runners[index];
+  if (!r) return;
+  for (const k of RUNNER_KEYS) delete S[k];
+  Object.assign(S, foundry.utils.deepClone(r));
+  S.cur = index;
+}
+
+/** Every runner in the run, with the live data for the current one. */
+export function runnerList(S) {
+  if (!S?.runners?.length) return S?.actorId ? [packRunner(S)] : [];
+  return S.runners.map((r, i) => (i === (S.cur ?? 0) ? packRunner(S) : r));
+}
+
+/** Free run: pass to the next runner in line. */
+function nextRunner(S) {
+  const n = S.runners?.length ?? 0;
+  if (n > 1) loadRunner(S, ((S.cur ?? 0) + 1) % n);
 }
 
 /* ------------------------------------------------------------------ */
@@ -148,7 +190,74 @@ export function findIce(S, iceUid) {
     const ice = S.arch.floors[f].ice?.find((i) => i.uid === iceUid);
     if (ice) return { ice, floor: f };
   }
+  // DM Rin: Demons live in the whole Architecture (Core p.213), not on a floor.
+  const demon = (S.demons ?? []).find((d) => d.uid === iceUid);
+  if (demon) return { ice: demon, floor: -2 };
   return { ice: null, floor: -1 };
+}
+
+/* ------------------------------------------------------------------ */
+/* DM Rin: Demons (Core p.213)                                          */
+/* REZ, Interface, NET Actions and a Combat Number. Only Zap and        */
+/* Control; no SPD/PER/DEF (defend with Interface + 1d10, no Slide).    */
+/* ------------------------------------------------------------------ */
+
+export const DEMON_PRESETS = {
+  imp: { name: "Imp", rez: 15, iface: 3, actions: 2, cn: 14 },
+  efreet: { name: "Efreet", rez: 25, iface: 4, actions: 3, cn: 14 },
+  balron: { name: "Balron", rez: 30, iface: 7, actions: 4, cn: 14 },
+};
+
+function makeDemon({ name, rez, iface, actions, cn, img = "icons/svg/terror.svg", actorId = null }) {
+  return { uid: uid(), key: "demon", cls: "demon", name, img, actorId, rez, rezMax: rez, iface, def: iface, per: 0, spd: 0, atk: 0, cn, actions, left: actions, nodes: 0, derezzed: false };
+}
+
+/** One Demon NET Action: zap the runner, take a Control Node, or a controlled defense attacks (CN + 1d10). */
+async function demonAct(S, demon, act, text) {
+  demon.left -= 1;
+  if (act === "zap") {
+    // Zap a Netrunner: Interface + 1d10 vs the runner's Interface + 1d10, 1d6 brain damage.
+    const a = await d10();
+    const b = await d10();
+    const total = demon.iface + a.value;
+    const vs = runnerInterface(S) + b.value;
+    const success = total > vs;
+    pushRoll(S, { kind: "check", ice: true, who: demon.name, label: `${demon.name} :: Zap`, parts: [["Interface", demon.iface]], face: a.face, extra: a.extra, total, vs: { label: "Your Interface", parts: [["Interface", runnerInterface(S)]], face: b.face, extra: b.extra, total: vs }, success, good: !success });
+    if (success) {
+      const r = await rollFormula("1d6");
+      pushRoll(S, { kind: "damage", label: `${demon.name} :: Zap`, formula: "1d6", total: r.total, faces: r.dice, who: demon.name });
+      await brainDamage(S, r.total, `${demon.name} Zap`);
+    } else log(S, "ok", `${demon.name.toLowerCase()}.dmn zap :: blocked`);
+  } else if (act === "control") {
+    demon.nodes = (demon.nodes ?? 0) + 1;
+    log(S, "ice", `${demon.name.toLowerCase()}.dmn :: CONTROL NODE${text ? ` :: ${text}` : ""}`);
+  } else if (act === "strike") {
+    // A drone or turret it controls attacks in meatspace: Combat Number + 1d10.
+    const a = await d10();
+    const total = demon.cn + a.value;
+    pushRoll(S, { kind: "check", ice: true, who: demon.name, label: `${demon.name} :: defense attack (CN)`, parts: [["CN", demon.cn]], face: a.face, extra: a.extra, total, success: true, good: false });
+    log(S, "ice", `${demon.name.toLowerCase()}.dmn :: drone/turret attack ${total} (Combat Number ${demon.cn} + d10)`);
+    ChatMessage.create({ content: `<b>${foundry.utils.escapeHTML(demon.name)}</b> attacks with a controlled defense: <b>${total}</b> (Combat Number ${demon.cn} + d10 ${a.value})`, whisper: game.users.filter((u) => u.isGM).map((u) => u.id) });
+  }
+}
+
+/**
+ * DM Rin: "Demon acts automatically" (Core p.213: Control Node actions first, then Zap with what is left).
+ * autoDefense = how many NET Actions a turn go to defenses it controls (GM sets it on the Demon card).
+ */
+async function autoDemons(S) {
+  for (const demon of S.demons ?? []) {
+    if (demon.derezzed) continue;
+    let defense = Math.min(Number(demon.autoDefense) || 0, demon.left);
+    while (demon.left > 0 && S.active) {
+      await demonAct(S, demon, defense > 0 ? "strike" : "zap");
+      if (defense > 0) defense -= 1;
+    }
+  }
+}
+
+function refillDemons(S) {
+  for (const d of S.demons ?? []) if (!d.derezzed) d.left = d.actions;
 }
 
 export function engagedIce(S) {
@@ -226,7 +335,7 @@ async function destroyProgram(S, program, why) {
 /* Black ICE                                                           */
 /* ------------------------------------------------------------------ */
 
-async function applyIceEffect(S, ice, { noDamage = false } = {}) {
+async function applyIceEffect(S, ice, { noDamage = false, program = null } = {}) {
   const actor = runnerActor(S);
   const name = ice.name.toUpperCase();
   const dmgRoll = async (formula) => {
@@ -242,7 +351,8 @@ async function applyIceEffect(S, ice, { noDamage = false } = {}) {
       break;
     case "kraken":
       if (!noDamage) await brainDamage(S, await dmgRoll(ice.dmg || "3d6"), ice.name);
-      S.status.stuck = 1;
+      // Counted down at the end of each runner Turn: hit during their own Turn = this one + the next.
+      S.status.stuck = S.phase === "ice" ? 1 : 2;
       log(S, "dmg", `!! ${name} :: locked — no going deeper or safe Jack Out until the end of your next turn`);
       break;
     case "giant":
@@ -295,7 +405,7 @@ async function applyIceEffect(S, ice, { noDamage = false } = {}) {
         log(S, "ice", `${name} :: no rezzed program to hit`);
         break;
       }
-      const target = targets[Math.floor(Math.random() * targets.length)];
+      const target = program ?? targets[Math.floor(Math.random() * targets.length)];
       const dmg = await dmgRoll(ice.dmg || "4d6");
       const rez = Number(target.system.rez?.value ?? 0) - dmg;
       if (rez <= 0) await destroyProgram(S, target, `${ice.name} ${dmg} REZ`);
@@ -348,12 +458,14 @@ async function advancePrompts(S) {
   const after = S.afterQueue;
   S.afterQueue = null;
   if (after === "finishIce") return finishIcePhase(S);
-  if (after === "wait") S.phase = "wait";
+  if (after === "wait") return finishIcePhase(S);
   return null;
 }
 
 function iceSide(ice, stat) {
-  return { who: ice.name, tone: "red", parts: [[stat.toUpperCase(), ice[stat]]] };
+  // Demons defend with Interface + 1d10 (Core p.213).
+  const label = ice.key === "demon" && stat === "def" ? "INTERFACE" : stat.toUpperCase();
+  return { who: ice.name, tone: "red", parts: [[label, ice[stat]]] };
 }
 function runnerSide(S, parts) {
   return { who: runnerActor(S)?.name ?? "Netrunner", tone: "cyan", parts };
@@ -361,27 +473,43 @@ function runnerSide(S, parts) {
 
 function queueIceAttack(S, ice, label = "ATTACK", opts = {}) {
   if (!S.active || ice.derezzed) return;
+  // Core p.205: anti-program Black ICE attacks one of the runner's rezzed Programs at random (vs its DEF).
+  let program = null;
+  if (ice.cls === "antiprogram") {
+    const targets = rezzedPrograms(runnerActor(S));
+    if (!targets.length) {
+      log(S, "ice", `${ice.name.toLowerCase()}.ice :: no rezzed program to attack, keeps following you`);
+      return;
+    }
+    program = targets[Math.floor(Math.random() * targets.length)];
+  }
   openPrompt(
     S,
     {
       type: "iceAttack",
-      args: { uid: ice.uid, label },
-      title: `${ice.name.toUpperCase()} :: ${label}`,
+      args: { uid: ice.uid, label, programId: program?.id ?? null },
+      title: `${ice.name.toUpperCase()} :: ${label}${program ? ` >> ${program.name.toUpperCase()}` : ""}`,
       hint: "defend",
-      a: runnerSide(S, [["Interface", runnerInterface(S)]]),
+      a: runnerSide(S, program ? [[`${program.name} DEF`, Number(program.system.def ?? 0)]] : [["Interface", runnerInterface(S)]]),
       b: iceSide(ice, "atk"),
     },
     opts
   );
 }
 
-async function iceAttack(S, ice, label = "ATTACK") {
+async function iceAttack(S, ice, label = "ATTACK", programId = null) {
   if (!S.active || ice.derezzed) return;
   const atk = await d10();
   const def = await d10();
+  const program = programId ? rezzedPrograms(runnerActor(S)).find((p) => p.id === programId) : null;
+  if (ice.cls === "antiprogram" && !program) {
+    log(S, "ice", `${ice.name.toLowerCase()}.ice :: its target program is gone`);
+    return;
+  }
   const iface = runnerInterface(S);
+  const defParts = program ? [[`${program.name} DEF`, Number(program.system.def ?? 0)]] : [["Interface", iface]];
   const total = ice.atk + atk.value;
-  const vsTotal = iface + def.value;
+  const vsTotal = defParts[0][1] + def.value;
   const success = total > vsTotal;
   pushRoll(S, {
     kind: "check",
@@ -392,18 +520,19 @@ async function iceAttack(S, ice, label = "ATTACK") {
     face: atk.face,
     extra: atk.extra,
     total,
-    vs: { label: "Your defense", parts: [["Interface", iface]], face: def.face, extra: def.extra, total: vsTotal },
+    vs: { label: program ? `${program.name} defense` : "Your defense", parts: defParts, face: def.face, extra: def.extra, total: vsTotal },
     success,
     good: !success,
   });
-  log(S, "ice", `${ice.name.toLowerCase()}.ice >> ${label.toLowerCase()} :: ${total} vs ${vsTotal} :: ${success ? "HIT" : "BLOCKED"}`);
-  if (success) await applyIceEffect(S, ice);
+  log(S, "ice", `${ice.name.toLowerCase()}.ice >> ${label.toLowerCase()}${program ? ` ${program.name.toLowerCase()}` : ""} :: ${total} vs ${vsTotal} :: ${success ? "HIT" : "BLOCKED"}`);
+  if (success) await applyIceEffect(S, ice, { program });
 }
 
 async function encounter(S, floorIdx) {
   const floor = S.arch.floors[floorIdx];
   const actor = runnerActor(S);
-  const ref = Number(actor?.system.stats?.ref?.value ?? 0);
+  // Core p.205: Interface + any Speed bonus + 1d10 vs the ICE's SPD + 1d10.
+  const iface = runnerInterface(S);
   const speedy = boosterBonus(actor, "speed").bonus;
   for (const ice of floor.ice ?? []) {
     if (ice.derezzed || S.engaged.includes(ice.uid)) continue;
@@ -415,7 +544,7 @@ async function encounter(S, floorIdx) {
       args: { uid: ice.uid },
       title: `${ice.name.toUpperCase()} :: INITIATIVE`,
       hint: "init",
-      a: runnerSide(S, [["REF", ref], ...(speedy ? [["Speedy", speedy]] : [])]),
+      a: runnerSide(S, [["Interface", iface], ...(speedy ? [["Speedy", speedy]] : [])]),
       b: iceSide(ice, "spd"),
     });
   }
@@ -423,13 +552,13 @@ async function encounter(S, floorIdx) {
 
 async function rollInitiative(S, ice) {
   const actor = runnerActor(S);
-  const ref = Number(actor?.system.stats?.ref?.value ?? 0);
+  const iface = runnerInterface(S);
   const speedy = boosterBonus(actor, "speed").bonus;
   {
     const a = await d10();
     const b = await d10();
     const iceInit = ice.spd + a.value;
-    const runInit = ref + speedy + b.value;
+    const runInit = iface + speedy + b.value;
     const iceFirst = iceInit > runInit;
     pushRoll(S, {
       kind: "check",
@@ -440,14 +569,14 @@ async function rollInitiative(S, ice) {
       face: a.face,
       extra: a.extra,
       total: iceInit,
-      vs: { label: "Your speed", parts: [["REF", ref], ...(speedy ? [["Speedy", speedy]] : [])], face: b.face, extra: b.extra, total: runInit },
+      vs: { label: "Your speed", parts: [["Interface", iface], ...(speedy ? [["Speedy", speedy]] : [])], face: b.face, extra: b.extra, total: runInit },
       success: iceFirst,
       good: !iceFirst,
     });
     if (iceFirst) {
-      log(S, "ice", `${ice.name.toLowerCase()}.ice is faster (${iceInit} vs ${runInit}) :: AMBUSH`);
-      if (S.opts.autoIce) queueIceAttack(S, ice, "AMBUSH", { front: true });
-      else S.ambush = [...(S.ambush ?? []), ice.uid];
+      // Core p.205: if the ICE beats your Check you (or a random rezzed Program) suffer its effect immediately.
+      log(S, "ice", `${ice.name.toLowerCase()}.ice is faster (${iceInit} vs ${runInit}) :: AMBUSH, effect hits immediately`);
+      await applyIceEffect(S, ice);
     } else log(S, "ok", `you are faster (${runInit} vs ${iceInit})`);
   }
 }
@@ -476,11 +605,20 @@ async function startRunnerTurn(S) {
     log(S, "dmg", "slowed :: -1 NET Action this turn");
   }
   S.actions = { max, left: max };
-  log(S, "sys", `== TURN ${S.turn} :: ${max} NET ACTIONS ==`);
-  if (S.status.burning) {
-    log(S, "dmg", "!! deck still burning");
-    await brainDamage(S, 2, "Fire", { meat: true });
+  const many = (S.runners?.length ?? 0) > 1;
+  log(S, "sys", `== TURN ${S.turn}${many ? ` :: ${(runnerActor(S)?.name ?? "RUNNER").toUpperCase()}` : ""} :: ${max} NET ACTIONS ==`);
+  if (S.fresh) {
+    // A runner who joined a live run meets the ICE on their entry floor at their first turn.
+    delete S.fresh;
+    if ((S.arch.floors[S.pos]?.ice ?? []).some((i) => !i.derezzed)) await encounter(S, S.pos);
   }
+}
+
+/** Hellhound fire: 2 HP whenever the runner ends their Turn, until put out (Core p.205). */
+async function burnTick(S) {
+  if (!S.status.burning) return;
+  log(S, "dmg", "!! deck still burning");
+  await brainDamage(S, 2, "Fire", { meat: true });
 }
 
 async function finishIcePhase(S) {
@@ -489,21 +627,42 @@ async function finishIcePhase(S) {
   if (S.mode === "combat") {
     S.phase = "wait";
     const combat = game.combat;
+    // Another runner already has the tracker's turn: hand over to them.
+    const idx = (S.runners ?? []).findIndex((r, i) => i !== S.cur && r.actorId === combat?.combatant?.actorId);
+    if (combat?.started && idx >= 0) {
+      loadRunner(S, idx);
+      if (S.phase !== "runner") await startRunnerTurn(S);
+      return null;
+    }
     if (combat?.started && combat.combatant?.actorId === S.actorId) {
       // Saving first so the next turn hook sees the waiting phase.
       await save(S);
       await combat.nextTurn();
       return "saved";
     }
-  } else await startRunnerTurn(S);
+  } else {
+    S.phase = "wait";
+    nextRunner(S);
+    await startRunnerTurn(S);
+  }
   return null;
 }
 
 async function startIcePhase(S) {
+  await burnTick(S);
+  if (!S.active) return null;
+  refillDemons(S);
   const engaged = engagedIce(S);
   if (S.status.stuck > 0) S.status.stuck -= 1;
-  if (!engaged.length) return finishIcePhase(S);
+  const demonsUp = (S.demons ?? []).some((d) => !d.derezzed);
+  if (!engaged.length && !demonsUp) return finishIcePhase(S);
   S.phase = "ice";
+  if (demonsUp) log(S, "ice", "== DEMON :: acts with its NET Actions (Control first, then Zap) ==");
+  if (demonsUp && S.opts.autoDemon) {
+    await autoDemons(S);
+    if (!S.active) return null;
+    if (!engaged.length) return finishIcePhase(S);
+  }
   log(S, "ice", `== BLACK ICE PHASE :: ${engaged.length} hostile ==`);
   if (S.opts.autoIce) {
     for (const ice of engaged) queueIceAttack(S, ice);
@@ -516,6 +675,20 @@ async function startIcePhase(S) {
 async function endRun(S, reason) {
   const actor = runnerActor(S);
   for (const p of rezzedPrograms(actor)) await p.update({ "system.isRezzed": false });
+  if ((S.runners?.length ?? 0) > 1) {
+    // DM Rin: only this runner leaves; the run goes on for the others.
+    log(S, "sys", `== ${(actor?.name ?? "RUNNER").toUpperCase()} :: ${reason} ==`);
+    const gone = S.cur ?? 0;
+    S.runners.splice(gone, 1);
+    S.prompt = null;
+    S.queue = (S.queue ?? []).filter((q) => q.type !== "iceAttack");
+    S.afterQueue = null;
+    loadRunner(S, gone % S.runners.length, { keepCurrent: false });
+    const combat = game.combat;
+    if (S.mode !== "combat" || (combat?.started && combat.combatant?.actorId === S.actorId)) await startRunnerTurn(S);
+    else S.phase = "wait";
+    return;
+  }
   S.active = false;
   S.phase = "out";
   S.prompt = null;
@@ -627,13 +800,13 @@ const HANDLERS = {
     const step = Number(dir) > 0 ? 1 : -1;
     const target = S.pos + step;
     if (target < 0 || target >= S.arch.floors.length) return;
-    if (costCheck(ctx)) return;
+    // Core p.199: moving in an Architecture isn't a NET Action (still only on the runner's turn).
+    if (S.phase !== "runner" && violates(ctx, S.mode === "combat" ? "It's not the Netrunner's turn" : "Black ICE is acting")) return;
     const here = S.arch.floors[S.pos];
     const hostile = engagedIce(S);
     if (step > 0 && S.status.stuck > 0 && violates(ctx, "Locked by Black ICE — can't go deeper this turn")) return;
     if (step > 0 && here.type === "password" && !here.cleared && violates(ctx, `Password on floor ${S.pos + 1} is not cracked (Backdoor first)`)) return;
     if (hostile.length && violates(ctx, `${hostile.map((i) => i.name).join(", ")} engaged — Slide or derez it first`)) return;
-    spend(S);
     S.pos = target;
     const floor = S.arch.floors[target];
     floor.revealed = true;
@@ -798,9 +971,9 @@ const ROLLERS = {
     );
   },
 
-  async iceAttack(ctx, { uid: iceUid, label }) {
+  async iceAttack(ctx, { uid: iceUid, label, programId }) {
     const { ice } = findIce(ctx.S, iceUid);
-    if (ice) await iceAttack(ctx.S, ice, label);
+    if (ice) await iceAttack(ctx.S, ice, label, programId);
   },
 
   async init(ctx, { uid: iceUid }) {
@@ -928,13 +1101,15 @@ Object.assign(HANDLERS, {
       ambush: [],
       usedOnce: [],
       status: { burning: false, stuck: 0, slowNext: 0, cloak: null },
-      opts: { dvHidden: true, gmConfirm: false, autoIce: false, ...(opts ?? {}) },
+      opts: { dvHidden: true, gmConfirm: false, autoIce: false, autoDemon: false, ...(opts ?? {}) },
       pending: null,
       rolls: [],
       log: [],
       seq: 0,
       started: Date.now(),
     };
+    S.runners = [];
+    S.cur = 0;
     for (const f of S.arch.floors) f.visited = false;
     S.arch.floors[0].revealed = true;
     S.arch.floors[0].visited = true;
@@ -952,7 +1127,96 @@ Object.assign(HANDLERS, {
     if ((S.arch.floors[0].ice ?? []).some((i) => !i.derezzed)) await encounter(S, 0);
     ctx.S = S;
   },
+  async "gm.join"(ctx, { actorId, controllers }) {
+    const { S } = ctx;
+    if (!S?.active) return;
+    const actor = game.actors.get(actorId);
+    if (!actor) return;
+    storeRunner(S);
+    if (S.runners.some((r) => r.actorId === actorId)) {
+      log(S, "gmx", `${actor.name} is already jacked in`);
+      return;
+    }
+    const max = netActionsForRank(interfaceRank(actor));
+    S.runners.push({
+      actorId,
+      controllers: controllers ?? [],
+      pos: 0,
+      deepest: 0,
+      turn: 0,
+      actions: { max, left: max },
+      interface: null,
+      engaged: [],
+      met: [],
+      ambush: [],
+      usedOnce: [],
+      status: { burning: false, stuck: 0, slowNext: 0, cloak: null },
+      phase: "wait",
+      fresh: true,
+    });
+    log(S, "sys", `== JACK IN :: ${actor.name} joins the run (${S.runners.length} runners) ==`);
+  },
+  async "gm.addDemon"(ctx, { actorId, preset }) {
+    const { S } = ctx;
+    const actor = actorId ? game.actors.get(actorId) : null;
+    let demon;
+    if (actor?.type === "demon") {
+      const st = actor.system.stats;
+      demon = makeDemon({ name: actor.name, img: actor.img, actorId: actor.id, rez: Number(st.rez?.value ?? st.rez?.max ?? 10), iface: Number(st.interface ?? 0), actions: Number(st.actions ?? 2), cn: Number(st.combatNumber ?? 14) });
+    } else if (DEMON_PRESETS[preset]) demon = makeDemon(DEMON_PRESETS[preset]);
+    if (!demon) return;
+    S.demons = [...(S.demons ?? []), demon];
+    log(S, "ice", `!! DEMON ONLINE :: ${demon.name.toUpperCase()} watches the whole Architecture`);
+  },
+  async "gm.demon"(ctx, { uid: dUid, act, text }) {
+    const { S } = ctx;
+    const demon = (S.demons ?? []).find((d) => d.uid === dUid);
+    if (!demon) return;
+    if (act === "remove") {
+      S.demons = S.demons.filter((d) => d !== demon);
+      log(S, "gmx", `${demon.name} removed`);
+      return;
+    }
+    if (act === "restore") {
+      demon.derezzed = false;
+      demon.rez = demon.rezMax;
+      log(S, "gmx", `${demon.name} restored`);
+      return;
+    }
+    if (act === "refill") {
+      demon.left = demon.actions;
+      return;
+    }
+    if (demon.derezzed) return;
+    if (demon.left <= 0) {
+      log(S, "gmx", `${demon.name} has no NET Actions left`);
+      return;
+    }
+    await demonAct(S, demon, act, text);
+  },
+  async "gm.demonAuto"(ctx, { uid: dUid, defense }) {
+    const demon = (ctx.S.demons ?? []).find((d) => d.uid === dUid);
+    if (demon) demon.autoDefense = Math.max(0, Math.min(Number(demon.actions) || 0, Number(defense) || 0));
+  },
+  async "gm.focus"(ctx, { index }) {
+    const { S } = ctx;
+    if (!S?.active || !S.runners?.[index] || index === S.cur) return;
+    if (S.prompt || S.phase === "ice") {
+      log(S, "gmx", "finish the open roll / Black ICE phase before switching runners");
+      return;
+    }
+    loadRunner(S, index);
+    log(S, "gmx", `GM switched to ${runnerActor(S)?.name ?? "runner"}`);
+    if (S.mode !== "combat" && S.phase !== "runner") await startRunnerTurn(S);
+  },
   async "gm.end"(ctx, { reason }) {
+    // Close the run for everyone: derez the other runners' programs, then end it.
+    for (const r of ctx.S.runners ?? []) {
+      if (r.actorId === ctx.S.actorId) continue;
+      for (const p of rezzedPrograms(game.actors.get(r.actorId))) await p.update({ "system.isRezzed": false });
+    }
+    ctx.S.runners = [];
+    ctx.S.cur = 0;
     await endRun(ctx.S, reason || "SESSION CLOSED BY GM");
   },
   async "gm.kick"(ctx, { unsafe }) {
@@ -1015,7 +1279,7 @@ Object.assign(HANDLERS, {
     log(ctx.S, "gm", `GM set ${last.label} to ${success ? "PASS" : "FAIL"} (fix the floor by hand if needed)`);
   },
   async "gm.set"(ctx, { path, value }) {
-    const allowed = /^(pos|interface|actions\.left|actions\.max|mode|phase|status\.(burning|stuck|slowNext|cloak)|opts\.(dvHidden|gmConfirm|autoIce|showAll)|controllers|arch\.(name|dv))$/;
+    const allowed = /^(pos|interface|actions\.left|actions\.max|mode|phase|status\.(burning|stuck|slowNext|cloak)|opts\.(dvHidden|gmConfirm|autoIce|autoDemon|showAll)|controllers|arch\.(name|dv))$/;
     if (!allowed.test(path)) return;
     foundry.utils.setProperty(ctx.S, path, value);
     if (path === "pos") {
@@ -1118,6 +1382,39 @@ Object.assign(HANDLERS, {
   },
 });
 
+/**
+ * DM Rin: a player jacks in on an architecture the GM marked for players (NET Architect, user-check icon).
+ * No run yet: start one (Black ICE and Demons act automatically). A run on the same architecture: join it.
+ */
+async function playerJackIn(user, { presetId, actorId }) {
+  const actor = game.actors.get(actorId);
+  if (!actor || !actor.testUserPermission(user, "OWNER")) return;
+  let presets = [];
+  try {
+    presets = game.settings.get(NC_SCOPE, "nc.netPresets") ?? [];
+  } catch (err) {
+    presets = [];
+  }
+  const preset = presets.find((p) => p.id === presetId && p.playerOk);
+  const S = getState();
+  const say = (msg) => ChatMessage.create({ content: `<b>NET RUN</b>: ${foundry.utils.escapeHTML(msg)}`, whisper: [user.id, ...game.users.filter((u) => u.isGM).map((u) => u.id)] });
+  if (!preset) return say(`${actor.name} can't jack in there (the GM hasn't opened that architecture to players).`);
+  if (S?.active) {
+    if (S.arch?.presetId !== presetId) return say(`a different run is live (${S.arch?.name}). Wait for it to end, or ask the GM.`);
+    const ctx = { S: foundry.utils.deepClone(S), userId: user.id, user, isGM: true, type: "gm.join", args: {}, force: false };
+    await HANDLERS["gm.join"](ctx, { actorId, controllers: [user.id] });
+    return save(ctx.S);
+  }
+  const arch = foundry.utils.deepClone(preset);
+  delete arch.playerOk;
+  delete arch.id;
+  arch.presetId = presetId;
+  const ctx = { S: null, userId: user.id, user, isGM: true, type: "gm.launch", args: {}, force: false };
+  await HANDLERS["gm.launch"](ctx, { arch, actorId, controllers: [user.id], opts: { dvHidden: true, gmConfirm: false, autoIce: true, autoDemon: true, showAll: true } });
+  await save(ctx.S);
+  return say(`${actor.name} jacked in to ${arch.name}.`);
+}
+
 async function processRequest(userId, type, args) {
   const user = game.users.get(userId);
   if (!user) return;
@@ -1128,6 +1425,7 @@ async function processRequest(userId, type, args) {
     return;
   }
   if (type.startsWith("gm.") && !isGM) return;
+  if (type === "player.jackIn") return playerJackIn(user, args);
   let S = getState();
   if (type !== "gm.launch" && type !== "gm.clear") {
     if (!S?.active && !type.startsWith("gm.")) return;
@@ -1163,9 +1461,12 @@ export function registerCombatHooks() {
     const combatant = game.combat?.combatant;
     if (combatant?.actorId === S.actorId) {
       if (S.phase !== "runner") await startRunnerTurn(S);
-    } else if (S.phase === "runner") {
+      return;
+    }
+    if (S.phase === "runner") {
       // Turn advanced from the tracker without END TURN: give the ICE its phase.
       log(S, "sys", "combat :: turn passed");
+      await burnTick(S);
       const engaged = engagedIce(S);
       if (S.status.stuck > 0) S.status.stuck -= 1;
       if (engaged.length && S.opts.autoIce) {
@@ -1173,6 +1474,12 @@ export function registerCombatHooks() {
         for (const ice of engaged) queueIceAttack(S, ice);
         S.afterQueue = "wait";
       } else S.phase = engaged.length ? "ice" : "wait";
+    }
+    // DM Rin: another runner has the turn. Hand over now, or after this runner's ICE phase (finishIcePhase).
+    const idx = (S.runners ?? []).findIndex((r, i) => i !== S.cur && r.actorId === combatant?.actorId);
+    if (idx >= 0 && S.phase === "wait" && !S.prompt) {
+      loadRunner(S, idx);
+      if (S.phase !== "runner") await startRunnerTurn(S);
     }
   };
 }

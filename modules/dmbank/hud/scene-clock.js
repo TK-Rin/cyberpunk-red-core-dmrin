@@ -5,9 +5,12 @@
  */
 import { NC_SCOPE } from "../util.js";
 import { T } from "../net/i18n.js";
+import { openCalendar, announceDate } from "../../dmrin/calendar.js";
 
 const KEY = "nc.sceneClock";
 const SHOW = "nc.sceneClockShow";
+const WORLD = "nc.sceneClockWorld"; // DM Rin: GM switch for the whole table
+const ROUNDS = "nc.sceneClockRounds"; // DM Rin: combat rounds move the clock
 const esc = (s) => foundry.utils.escapeHTML?.(String(s ?? "")) ?? String(s ?? "");
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -38,7 +41,7 @@ function data() {
 
 const shown = () => {
   try {
-    return game.settings.get(NC_SCOPE, SHOW) !== false;
+    return game.settings.get(NC_SCOPE, WORLD) !== false && game.settings.get(NC_SCOPE, SHOW) !== false;
   } catch (err) {
     return true;
   }
@@ -70,9 +73,34 @@ function shift(d, delta) {
   return { ...d, minutes: mins, date };
 }
 
+/** Clock state as minutes since 0000-01-01 (used to keep Foundry's world time in step). */
+function absMinutes(d) {
+  const m = /^(\d{1,5})-(\d{1,2})-(\d{1,2})$/.exec(String(d.date ?? ""));
+  if (!m) return null;
+  const days = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 86400000;
+  return days * 1440 + Number(d.minutes || 0);
+}
+
 async function save(patch) {
   if (!game.user.isGM) return;
-  await game.settings.set(NC_SCOPE, KEY, { ...data(), ...patch });
+  const before = data();
+  const after = { ...before, ...patch };
+  await game.settings.set(NC_SCOPE, KEY, after);
+  // DM Rin: Foundry's world time follows the clock, so timed rules (Pharma once a day, effect durations) see it.
+  const a = absMinutes(before);
+  const b = absMinutes(after);
+  const secs = a !== null && b !== null ? (b - a) * 60 + (Number(after.sec || 0) - Number(before.sec || 0)) : 0;
+  if (secs) await game.time.advance(secs);
+  if (after.date !== before.date) announceDate(after.date, before.date);
+}
+
+/** DM Rin: advance by seconds (3 s per combat round); minutes roll over, the rest is kept. */
+export async function advanceSeconds(seconds) {
+  const d = data();
+  const total = Number(d.sec || 0) + Number(seconds || 0);
+  const mins = Math.floor(total / 60);
+  const next = shift(d, mins);
+  await save({ ...next, sec: ((total % 60) + 60) % 60 });
 }
 
 function place() {
@@ -126,15 +154,17 @@ function render() {
       </div>
       <div class="ck-ruler" style="--m:${(min / 60) * 100}%">${hours.map((x, i) => `<span class="${i === 3 ? "now" : ""}">${pad(x)}</span>`).join("")}</div>
     </div>
-    ${game.user.isGM ? `<div class="ck-gm"><a data-step="-60">−1h</a><a data-step="-10">−10m</a><a data-step="10">+10m</a><a data-step="60">+1h</a><a data-act="edit" data-tooltip="${esc(T("Edit time and weather"))}"><i class="fas fa-sliders"></i></a></div>` : ""}`;
+    <a class="ck-cal" data-act="calendar" data-tooltip="${esc(T("Calendar"))}"><i class="fas fa-calendar-days"></i></a>
+    ${game.user.isGM ? `<div class="ck-gm"><a data-step="-60">−1h</a><a data-step="-10">−10m</a><a data-step="10">+10m</a><a data-step="60">+1h</a><a data-act="edit" data-tooltip="${esc(T("Edit time, weather, rest and travel"))}"><i class="fas fa-sliders"></i></a></div>` : ""}`;
   place();
 }
 
 function onClick(ev) {
-  if (!game.user.isGM) return;
   const a = ev.target.closest("[data-step], [data-act]");
   if (!a) return;
   ev.preventDefault();
+  if (a.dataset.act === "calendar") return openCalendar();
+  if (!game.user.isGM) return;
   if (a.dataset.step) save(shift(data(), Number(a.dataset.step)));
   else if (a.dataset.act === "edit") openEditor();
 }
@@ -153,6 +183,11 @@ function openEditor() {
     <label><span>${esc(T("Date"))}</span><input type="text" name="date" value="${esc(d.date)}" placeholder="2045-10-22"></label>
     <label><span>${esc(T("Temperature"))} °C</span><input type="number" name="temp" value="${Number(d.temp)}" min="-40" max="60"></label>
     <label><span>${esc(T("Weather"))}</span><select name="weather">${Object.entries(WEATHER).map(([k, w]) => `<option value="${k}" ${k === d.weather ? "selected" : ""}>${esc(T(w.label))}</option>`).join("")}</select></label>
+    <div class="ce-adv"><span>${esc(T("Pass time"))}</span>
+      <a data-adv="480" data-tooltip="${esc(T("A night's sleep"))}">+8h</a>
+      <a data-adv="1440" data-tooltip="${esc(T("A full day of rest (REST heals BODY per day)"))}">+1 ${esc(T("day"))}</a>
+      <a data-adv="10080">+1 ${esc(T("week"))}</a></div>
+    <label><span>${esc(T("Travel / other"))}</span><span class="ce-travel"><input type="number" name="advN" value="1" min="0" step="1"><select name="advU"><option value="1">${esc(T("minutes"))}</option><option value="60" selected>${esc(T("hours"))}</option><option value="1440">${esc(T("days"))}</option></select><a data-adv-custom>${esc(T("Go"))}</a></span></label>
     <div class="ce-btns"><button type="submit">${esc(T("Save"))}</button><button type="button" data-close>${esc(T("CANCEL"))}</button></div>`;
   document.body.append(editor);
   const r = el?.getBoundingClientRect();
@@ -160,11 +195,22 @@ function openEditor() {
     editor.style.left = `${r.left}px`;
     editor.style.top = `${r.bottom + 8}px`;
   }
-  editor.addEventListener("click", (ev) => {
+  editor.addEventListener("click", async (ev) => {
     if (ev.target.closest("[data-close]")) {
       editor.remove();
       editor = null;
+      return;
     }
+    // DM Rin: rest / travel advance the clock (and Foundry's world time) from where it is now.
+    const adv = ev.target.closest("[data-adv]");
+    const custom = ev.target.closest("[data-adv-custom]");
+    if (!adv && !custom) return;
+    ev.preventDefault();
+    const f = new FormData(editor);
+    const mins = adv ? Number(adv.dataset.adv) : Math.round(Number(f.get("advN") || 0) * Number(f.get("advU") || 1));
+    if (mins > 0) await save(shift(data(), mins));
+    editor.remove();
+    editor = null;
   });
   editor.addEventListener("submit", async (ev) => {
     ev.preventDefault();
@@ -188,13 +234,37 @@ export function registerSceneClock() {
       default: true,
       onChange: () => render(),
     });
+    game.settings.register(NC_SCOPE, ROUNDS, {
+      name: "DM Bank: Combat rounds move the clock",
+      hint: "Each new combat round adds 3 seconds to the scene clock (Core p.126).",
+      scope: "world",
+      config: true,
+      type: Boolean,
+      default: true,
+    });
+    game.settings.register(NC_SCOPE, WORLD, {
+      name: "DM Bank: Scene clock for everyone",
+      hint: "GM switch: turn the scene clock (time, date, weather) off for the whole table. Each player can also hide it just for themselves with the setting above.",
+      scope: "world",
+      config: true,
+      type: Boolean,
+      default: true,
+      onChange: () => render(),
+    });
   });
   Hooks.once("ready", () => {
     render();
     window.addEventListener("resize", place);
-    game.cprClock = { get: data, set: save, advance: (m) => save(shift(data(), m)) };
+    game.cprClock = { get: data, set: save, advance: (m) => save(shift(data(), m)), advanceSeconds, calendar: openCalendar };
   });
   Hooks.on("canvasReady", () => render());
+  // DM Rin: each combat round is 3 seconds (Core p.126); the active GM moves the clock.
+  Hooks.on("updateCombat", (combat, changed, options) => {
+    if (!game.users.activeGM?.isSelf || !("round" in changed)) return;
+    const before = Number(combat.previous?.round ?? 0);
+    const rounds = Number(changed.round) - before;
+    if (rounds > 0 && before > 0 && game.settings.get(NC_SCOPE, ROUNDS) !== false) advanceSeconds(rounds * 3);
+  });
   Hooks.on("updateScene", (s) => {
     if (s.id === canvas.scene?.id) render();
   });

@@ -57,7 +57,7 @@ export default function registerNet() {
   const touch = (doc) => {
     const actor = doc?.documentName === "Actor" ? doc : doc?.parent;
     const S = getState();
-    if (S?.active && actor?.id === S.actorId) scheduleRefresh();
+    if (S?.active && (actor?.id === S.actorId || (S.runners ?? []).some((r) => r.actorId === actor?.id))) scheduleRefresh();
     if (actor) refreshDecks(actor);
   };
   Hooks.on("updateActor", touch);

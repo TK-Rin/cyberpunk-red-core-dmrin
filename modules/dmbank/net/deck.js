@@ -3,7 +3,7 @@
  */
 import { NC_SCOPE } from "../util.js";
 import NetWindow from "./app-base.js";
-import { equippedDeck, request } from "./engine.js";
+import { equippedDeck, getState, request } from "./engine.js";
 
 const esc = (s) => foundry.utils.escapeHTML?.(String(s ?? "")) ?? String(s ?? "");
 export const SHOP_KEY = "nc.netShop";
@@ -89,10 +89,36 @@ class NetDeck extends NetWindow {
     const gm = game.user.isGM;
     const tabs = `<nav class="ncd-tabs">
         <a class="${this.tab === "deck" ? "on" : ""}" data-a="tab" data-t="deck"><i class="fas fa-layer-group"></i> MY DECK</a>
+        <a class="${this.tab === "jack" ? "on" : ""}" data-a="tab" data-t="jack"><i class="fas fa-plug"></i> JACK IN</a>
         <a class="${this.tab === "shop" ? "on" : ""}" data-a="tab" data-t="shop"><i class="fas fa-store"></i> NET MARKET ${shopConfig().open ? '<b class="ncd-open">OPEN</b>' : '<b class="ncd-closed">CLOSED</b>'}</a>
         <span class="ncd-eb"><i class="fas fa-coins"></i> ${actor.system.wealth?.value ?? 0} eb</span>
       </nav>`;
-    return `<div class="ncd">${tabs}${this.tab === "deck" ? this.deckHtml(actor, gm) : await this.shopHtml(actor, gm)}</div>`;
+    const body = this.tab === "deck" ? this.deckHtml(actor, gm) : this.tab === "jack" ? this.jackHtml(actor) : await this.shopHtml(actor, gm);
+    return `<div class="ncd">${tabs}${body}</div>`;
+  }
+
+  /** DM Rin: architectures the GM opened to players; jack in (or join the live run on it). */
+  jackHtml(actor) {
+    let presets = [];
+    try {
+      presets = (game.settings.get(NC_SCOPE, "nc.netPresets") ?? []).filter((p) => p.playerOk);
+    } catch (err) {
+      presets = [];
+    }
+    const S = getState();
+    const rows = presets
+      .map((p) => {
+        const live = S?.active && S.arch?.presetId === p.id;
+        const busy = S?.active && !live;
+        return `<div class="ncd-jack ${live ? "live" : ""}">
+            <i class="fas fa-network-wired"></i><div><b>${esc(p.name)}</b><small>${p.floors.length} FLOORS${live ? " · RUN LIVE: JOIN IT" : ""}</small></div>
+            <a class="ncd-btn" data-a="jackIn" data-id="${p.id}" ${busy ? 'disabled data-tooltip="Another run is live"' : ""}><i class="fas fa-plug"></i> ${live ? "JOIN" : "JACK IN"}</a>
+          </div>`;
+      })
+      .join("");
+    return `<div class="ncd-sec">OPEN ARCHITECTURES <small>${presets.length}</small></div>
+      <div class="ncd-jacklist" data-keep-scroll>${rows || '<div class="ncd-dim">The GM hasn\'t opened any architecture to players. (GM: NET Architect, click the lock icon on a saved architecture.)</div>'}</div>
+      <p class="ncd-dim" style="padding:0 14px">You need to be within 6 m of an access point (Core p.199). Black ICE and Demons act on their own in runs you start here.</p>`;
   }
 
   deckHtml(actor, gm) {
@@ -116,11 +142,17 @@ class NetDeck extends NetWindow {
         <div class="ncd-deckimg"><img src="${esc(deck.img)}" alt=""></div>
         <div class="ncd-deckinfo">
           <b>${esc(deck.name)}</b>
-          <div class="ncd-quality">${Object.entries(QUALITY_SLOTS).map(([k, n]) => `<a class="${q === k ? "on" : ""}" ${gm ? `data-a="quality" data-q="${k}"` : "disabled"} data-tooltip="${gm ? "GM: set quality" : "Quality"}">${k.toUpperCase()} · ${n}</a>`).join("")}</div>
+          <div class="ncd-quality"><a class="on" data-tooltip="Quality">${esc(q.toUpperCase())} · ${QUALITY_SLOTS[q] ?? inst.slots}</a>${
+            gm
+              ? `<select class="ncd-qsel" data-k="quality" data-tooltip="GM: change this deck's quality">${Object.entries(QUALITY_SLOTS)
+                  .map(([k, n]) => `<option value="${k}" ${q === k ? "selected" : ""}>${k.toUpperCase()} · ${n}</option>`)
+                  .join("")}</select>`
+              : ""
+          }</div>
           <div class="ncd-slots"><label>SLOTS</label><div class="ncd-seg">${segs}</div><b>${used}/${inst.slots}</b></div>
         </div>
-        ${decks.length > 1 ? `<select class="ncd-decksel" data-k="deck">${decks.map((d) => `<option value="${d.id}" ${d.id === deck.id ? "selected" : ""}>${esc(d.name)}</option>`).join("")}</select>` : ""}
       </div>
+      ${rackHtml(actor, decks, deck)}
       <div class="ncd-sec">INSTALLED <small>${installed.length} CARD(S)</small></div>
       <div class="ncd-grid" data-keep-scroll>${installed.map((i) => cardHtml(i, { foot: editable ? `<a class="ncd-btn ncd-btn-ghost" data-a="eject" data-id="${i.id}"><i class="fas fa-eject"></i> EJECT</a>` : "" })).join("") || '<div class="ncd-dim">Empty deck.</div>'}</div>
       <div class="ncd-sec">IN YOUR BAG <small>${loose.length} CARD(S)</small></div>
@@ -179,17 +211,9 @@ class NetDeck extends NetWindow {
         if (item && deck) await deck.uninstallItems([item]);
         break;
       }
-      case "quality": {
-        if (!game.user.isGM || !deck) return;
-        const q = el.dataset.q;
-        const used = deck.system.installedItems?.usedSlots ?? 0;
-        if (QUALITY_SLOTS[q] < used) {
-          ui.notifications.warn("Eject some cards first — they wouldn't fit.");
-          return;
-        }
-        await deck.update({ "system.quality": q, "system.installedItems.slots": QUALITY_SLOTS[q] });
+      case "pickDeck":
+        await equipDeck(actor, el.dataset.id);
         break;
-      }
       case "giveDeck": {
         const cat = await shopCatalog();
         const want = { poor: "Cyberdeck (Poor)", standard: "Cyberdeck", excellent: "Cyberdeck (Excellent)" }[el.dataset.q];
@@ -200,6 +224,10 @@ class NetDeck extends NetWindow {
       case "give":
         await giveItem(actor, el.dataset.uuid);
         ui.notifications.info("Given.");
+        break;
+      case "jackIn":
+        if (!equippedDeck(actor)) ui.notifications.warn(`${actor.name} has no cyberdeck: programs won't be available.`);
+        request("player.jackIn", { presetId: el.dataset.id, actorId: actor.id });
         break;
       case "buy":
         request("shop.buy", { actorId: actor.id, uuid: el.dataset.uuid });
@@ -224,17 +252,49 @@ class NetDeck extends NetWindow {
   }
 
   async onInput(t) {
-    if (t.dataset.k === "deck") {
-      for (const d of this.actor.itemTypes.cyberdeck) {
-        const want = d.id === t.value ? "equipped" : "carried";
-        if (d.system.equipped !== want) await d.update({ "system.equipped": want });
-      }
+    if (t.dataset.k === "quality" && game.user.isGM) {
+      const deck = equippedDeck(this.actor);
+      const q = t.value;
+      const used = deck?.system.installedItems?.usedSlots ?? 0;
+      if (!deck || QUALITY_SLOTS[q] < used) {
+        ui.notifications.warn("Eject some cards first — they wouldn't fit.");
+      } else await deck.update({ "system.quality": q, "system.installedItems.slots": QUALITY_SLOTS[q] });
       this.render();
     } else if (t.dataset.k === "discount" && game.user.isGM) {
       await game.settings.set(NC_SCOPE, SHOP_KEY, { ...shopConfig(), discount: Number(t.value) || 0 });
       this.render();
     }
   }
+}
+
+/**
+ * DM Rin: the deck rack. One tab per cyberdeck the PC owns (only the qualities they really have).
+ * Each deck keeps its own installed programs (system.installedItems), so switching decks swaps the loadout.
+ */
+function rackHtml(actor, decks, current) {
+  return `<nav class="ncd-rack">${decks
+    .map((d) => {
+      const q = String(d.system.quality ?? "standard");
+      const inst = d.system.installedItems ?? { list: [], slots: QUALITY_SLOTS[q] ?? 7 };
+      const used = inst.list.map((id) => actor.items.get(id)).filter(Boolean).reduce((n, i) => n + Number(i.system.size ?? 1), 0);
+      const on = d.id === current.id;
+      return `<a class="ncd-rackslot q-${esc(q)} ${on ? "on" : ""}" ${on ? "" : `data-a="pickDeck" data-id="${d.id}"`} data-tooltip="${on ? "Plugged in" : "Plug in this deck (its programs come with it)"}">
+          <i class="fas fa-microchip"></i><span class="ncd-rackname">${esc(d.name)}</span><span class="ncd-rackq">${esc(q.toUpperCase())}</span><b>${used}/${inst.slots}</b>
+        </a>`;
+    })
+    .join("")}</nav>`;
+}
+
+async function equipDeck(actor, deckId) {
+  if (!actor.isOwner) return;
+  // Rezzed programs stay with the deck that ran them: derez them when unplugging it.
+  const old = equippedDeck(actor);
+  if (old && old.id !== deckId) {
+    const rezzed = (old.system.installedItems?.list ?? []).map((id) => actor.items.get(id)).filter((p) => p?.system.isRezzed);
+    if (rezzed.length) await actor.updateEmbeddedDocuments("Item", rezzed.map((p) => ({ _id: p.id, "system.isRezzed": false })));
+  }
+  const updates = actor.itemTypes.cyberdeck.map((d) => ({ _id: d.id, "system.equipped": d.id === deckId ? "equipped" : "carried" }));
+  await actor.updateEmbeddedDocuments("Item", updates);
 }
 
 export async function giveItem(actor, uuid, { equip = false } = {}) {

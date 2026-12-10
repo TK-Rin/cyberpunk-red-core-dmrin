@@ -7,7 +7,7 @@ import { ABILITIES, ABILITY_ORDER, BOOSTERS, FLOOR_TYPES, ICE, ICE_ORDER } from 
 import { HoloDie } from "../dice/holo-dice.js";
 import { countUp as holoCount, fillMeter, meterHtml, modsHtml, reactorHtml, sumParts, titleHtml } from "../dice/holo-ui.js";
 import { T, TK } from "./i18n.js";
-import { canControl, deckPrograms, engagedIce, findIce, getState, request, runnerActor, runnerInterface } from "./engine.js";
+import { DEMON_PRESETS, canControl, deckPrograms, engagedIce, findIce, getState, request, runnerActor, runnerInterface, runnerList } from "./engine.js";
 
 const esc = (s) => foundry.utils.escapeHTML?.(String(s ?? "")) ?? String(s ?? "");
 /** Text that glitches now and then (chromatic split) and decodes when it changes. */
@@ -30,7 +30,7 @@ const ui$ = {
   ended: null,
 };
 
-const visibleTo = (S) => !!S && (S.opts?.showAll !== false || game.user.isGM || canControl(S));
+const visibleTo = (S) => !!S && (S.opts?.showAll !== false || game.user.isGM || canControl(S) || runnerList(S).some((r) => (r.controllers ?? []).includes(game.user.id)));
 
 /* ------------------------------------------------------------------ */
 /* Root / lifecycle                                                    */
@@ -211,6 +211,24 @@ function segBar(value, max, segs, cls) {
   return `<div class="nn-seg ${cls}">${h}</div>`;
 }
 
+/** DM Rin: every Netrunner in the run; the lit one has the turn. GM can click to switch. */
+function runnerStrip(S) {
+  const list = runnerList(S);
+  if (list.length < 2) return "";
+  const gm = game.user.isGM;
+  return `<div class="nn-runners">${list
+    .map((r, i) => {
+      const a = game.actors.get(r.actorId);
+      const on = i === (S.cur ?? 0);
+      const mine = (r.controllers ?? []).includes(game.user.id);
+      const tag = on ? (S.phase === "ice" ? "ICE" : S.phase === "runner" ? "TURN" : "WAIT") : "WAIT";
+      return `<a class="nn-runner ${on ? "on" : ""} ${mine ? "mine" : ""}" ${gm && !on ? `data-nn="focus" data-idx="${i}"` : ""} data-tooltip="${esc(a?.name ?? "?")} · floor ${Number(r.pos) + 1}${gm && !on ? " · click to switch" : ""}">
+          <img src="${esc(a?.img ?? "icons/svg/mystery-man.svg")}" alt=""><span>${esc(a?.name ?? "?")}</span><small>F${String(Number(r.pos) + 1).padStart(2, "0")} · ${tag}</small>
+        </a>`;
+    })
+    .join("")}</div>`;
+}
+
 function topBar(S, actor) {
   const hp = actor?.system.derivedStats?.hp ?? { value: 0, max: 0 };
   const iface = runnerInterface(S);
@@ -224,7 +242,7 @@ function topBar(S, actor) {
   return `<div class="nn-top">
       <div class="nn-who">
         <img src="${esc(actor?.img ?? "icons/svg/mystery-man.svg")}" alt="">
-        <div><b>${gl(actor?.name ?? "NETRUNNER", "who")}</b><span>INTERFACE ${iface} // ${S.mode === "combat" ? `COMBAT TURN ${S.turn}` : `FREE RUN CYCLE ${S.turn}`}</span></div>
+        <div><b>${gl(actor?.name ?? "NETRUNNER", "who")}</b><span>INTERFACE ${iface} // ${S.mode === "combat" ? `COMBAT TURN ${S.turn}` : `FREE RUN CYCLE ${S.turn}`}</span>${runnerStrip(S)}</div>
       </div>
       <div class="nn-bars">
         <div class="nn-bar nn-bar-ram"><label>NET ACTIONS: <b>${S.actions.left}/${S.actions.max}</b></label>${segBar(S.actions.left, S.actions.max, S.actions.max, "nn-seg-ram")}</div>
@@ -410,6 +428,13 @@ function centerPanel(S, ctrl) {
         <small>${i.derezzed ? T("DEREZZED") : `REZ ${i.rez}/${i.rezMax}${engaged ? ` ${T("ENGAGED")}` : ""}`}</small>
       </a>`;
   });
+  // DM Rin: Demons watch every floor.
+  for (const dm of S.demons ?? []) {
+    ice.push(`<a class="nn-ice nn-ice-demon ${dm.derezzed ? "dead" : ""} ${ui$.target === dm.uid ? "targeted" : ""}" data-nn="target" data-uid="${dm.uid}">
+        <div class="nn-ice-holo"><i class="fas fa-ghost"></i></div><b>${esc(dm.name.toUpperCase())}</b>
+        <div class="nn-ice-rez"><i style="width:${Math.round((dm.rez / Math.max(1, dm.rezMax)) * 100)}%"></i></div>
+        <small>${dm.derezzed ? T("DEREZZED") : `DEMON · REZ ${dm.rez}/${dm.rezMax}`}</small></a>`);
+  }
   // Ice following from other floors.
   const followers = engagedIce(S).filter((i) => !(here.ice ?? []).includes(i));
   for (const i of followers) {
@@ -500,7 +525,7 @@ function gmControl(S) {
           <label>PHASE</label><div class="nn-seg2"><a class="${S.phase === "runner" ? "on" : ""}" data-nn="gm" data-req="gm.newTurn">NEW TURN</a><a data-nn="phase" data-v="wait" class="${S.phase === "wait" ? "on" : ""}">WAIT</a></div>
           <label>BRAIN DMG</label><div class="nn-step"><input type="number" class="nn-brain" value="2" min="0"><a data-nn="brain">APPLY</a></div>
         </div>
-        <div class="nn-tgls">${tg("dvHidden", "HIDE DV")}${tg("gmConfirm", "GM CONFIRMS RESULTS")}${tg("autoIce", "AUTO BLACK ICE")}${tg("showAll", "EVERYONE SEES")}</div>
+        <div class="nn-tgls">${tg("dvHidden", "HIDE DV")}${tg("gmConfirm", "GM CONFIRMS RESULTS")}${tg("autoIce", "AUTO BLACK ICE")}${tg("autoDemon", "AUTO DEMON")}${tg("showAll", "EVERYONE SEES")}</div>
         <div class="nn-tgls">
           ${S.status.burning ? '<a class="nn-tog on" data-nn="status" data-key="burning">BURNING ✕</a>' : ""}
           ${S.status.stuck ? '<a class="nn-tog on" data-nn="status" data-key="stuck">LOCKED ✕</a>' : ""}
@@ -548,8 +573,38 @@ function gmIce(S) {
   return `<div class="nn-gm">
       <div class="nn-gm-box"><div class="nn-gm-title"><i class="fas fa-plus"></i> SPAWN ICE ON THIS FLOOR</div>
         <div class="nn-step"><select class="nn-spawn">${opts}</select><a data-nn="spawn">SPAWN</a></div></div>
+      ${gmDemons(S)}
       ${rows.join("") || '<div class="nn-dim">No Black ICE in this architecture.</div>'}
     </div>`;
+}
+
+/** DM Rin: Demons (Core p.213). They act in the Black ICE phase: Control first, then Zap. */
+function gmDemons(S) {
+  const actors = game.actors.filter((a) => a.type === "demon");
+  const opts = [
+    ...Object.entries(DEMON_PRESETS).map(([k, d]) => `<option value="p:${k}">${d.name} (REZ ${d.rez} · INT ${d.iface} · ${d.actions} NA)</option>`),
+    ...actors.map((a) => `<option value="a:${a.id}">${esc(a.name)} (actor)</option>`),
+  ].join("");
+  const btn = (d, act, label, tip, red = false) => `<a class="nn-btn ${red ? "nn-btn-red" : ""}" data-nn="demon" data-act="${act}" data-uid="${d.uid}" data-tooltip="${tip}">${label}</a>`;
+  const cards = (S.demons ?? [])
+    .map(
+      (d) => `<div class="nn-gm-icecard nn-gm-demon ${d.derezzed ? "dead" : ""}">
+          <div class="nn-gm-icehead"><b><i class="fas fa-ghost"></i> ${esc(d.name)}</b><span>REZ ${d.rez}/${d.rezMax} · INT ${d.iface} · CN ${d.cn} · NA <b>${d.left}/${d.actions}</b>${d.nodes ? ` · ${d.nodes} NODE(S)` : ""}</span></div>
+          <div class="nn-btns">
+            ${btn(d, "control", "CONTROL", "Take or use a Control Node (1 NET Action)")}
+            ${btn(d, "strike", "DEFENSE ATK", "A drone or turret it controls attacks: Combat Number + 1d10 (1 NET Action)", true)}
+            ${btn(d, "zap", "ZAP", "Zap the Netrunner: Interface + 1d10 vs theirs, 1d6 brain damage (1 NET Action)", true)}
+            <label class="nn-demon-auto" data-tooltip="AUTO DEMON: NET Actions a turn spent on defense attacks before it Zaps with the rest">AUTO DEF <input type="number" class="nn-demon-def" data-uid="${d.uid}" value="${Number(d.autoDefense) || 0}" min="0" max="${d.actions}"></label>
+            <a class="nn-btn nn-btn-ghost" data-nn="demon" data-act="refill" data-uid="${d.uid}" data-tooltip="Refill NET Actions"><i class="fas fa-rotate"></i></a>
+            ${d.derezzed ? btn(d, "restore", "RESTORE", "Back to full REZ") : ""}
+            <a class="nn-btn nn-btn-ghost" data-nn="demon" data-act="remove" data-uid="${d.uid}"><i class="fas fa-trash"></i></a>
+          </div>
+        </div>`,
+    )
+    .join("");
+  return `<div class="nn-gm-box"><div class="nn-gm-title"><i class="fas fa-ghost"></i> DEMON (WHOLE ARCHITECTURE)</div>
+      <div class="nn-step"><select class="nn-demon-pick">${opts}</select><a data-nn="addDemon">INSTALL</a></div></div>
+    ${cards}`;
 }
 
 function gmMap(S) {
@@ -720,6 +775,9 @@ async function onClick(event) {
     case "gm":
       request(d.req);
       return;
+    case "focus":
+      request("gm.focus", { index: Number(d.idx) });
+      return;
     case "result":
       request("gm.result", { success: d.v === "" ? undefined : d.v === "1" });
       return;
@@ -764,6 +822,15 @@ async function onClick(event) {
     case "ice":
       request("gm.ice", { iceUid: d.uid, act: d.act });
       return;
+    case "demon":
+      request("gm.demon", { uid: d.uid, act: d.act });
+      return;
+    case "addDemon": {
+      const v = ui$.root.querySelector(".nn-demon-pick")?.value ?? "";
+      if (v.startsWith("a:")) request("gm.addDemon", { actorId: v.slice(2) });
+      else if (v.startsWith("p:")) request("gm.addDemon", { preset: v.slice(2) });
+      return;
+    }
     case "spawn": {
       const key = ui$.root.querySelector(".nn-spawn")?.value;
       if (key) request("gm.addIce", { index: S.pos, key });
@@ -785,6 +852,8 @@ async function onClick(event) {
 }
 
 function onChange(event) {
+  const def = event.target.closest(".nn-demon-def");
+  if (def && game.user.isGM) return request("gm.demonAuto", { uid: def.dataset.uid, defense: def.value });
   const input = event.target.closest("[data-nn-ice-edit]");
   if (!input || !game.user.isGM) return;
   request("gm.ice", { iceUid: input.dataset.uid, act: "edit", field: input.dataset.nnIceEdit, value: input.value });

@@ -1,5 +1,6 @@
 import LOGGER from "../../utils/cpr-logger.js";
 import SystemUtils from "../../utils/cpr-systemUtils.js";
+import { inWornHousing } from "../../dmrin/worn.js";
 
 /**
  * The Effects mixin in where the logic lives for managing active effects associated with Items.
@@ -194,6 +195,11 @@ const Effects = function Effects() {
    * @returns {Bool}
    */
   this.areEffectsSuppressed = function areEffectsSuppressed() {
+    // DM Rin: options in a worn housing (Battleglove, Smart Glove) only work while it is worn,
+    // i.e. while the housing is installed on the actor.
+    if (this.type === "cyberware" && this.isEmbedded && inWornHousing(this) && !this.system.isInstalledInActor) {
+      return true;
+    }
     switch (this.system.usage) {
       case "carried":
         return this.system.equipped === "owned";

@@ -585,3 +585,163 @@
 .nc-body-svg .nc-body {
   stroke-width: 1.4;
 }
+
+/* DM Rin: totals strip, focus filter, paired-option notes */
+.nc-cyberhud .nc-cyber-top {
+  flex-wrap: wrap;
+}
+.nc-cyberhud .nc-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: 1 1 100%;
+  order: 10;
+}
+.nc-cyberhud .nc-total {
+  font-family: var(--nc-font-hud, inherit);
+  font-size: 0.72em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border: 1px solid var(--nc-red-line, rgba(255, 42, 61, 0.45));
+  color: var(--nc-text-dim, #a8979b);
+  cursor: pointer;
+}
+.nc-cyberhud .nc-total b {
+  color: var(--nc-cyan, #3ef2ff);
+}
+.nc-cyberhud .nc-total.nc-focused {
+  border-color: var(--nc-cyan, #3ef2ff);
+  color: var(--nc-text, #f2e9ea);
+  box-shadow: 0 0 8px var(--nc-cyan-glow, rgba(62, 242, 255, 0.55));
+}
+.nc-cyberhud .nc-sys header {
+  cursor: pointer;
+}
+.nc-cyberhud.nc-focusing .nc-sys:not(.nc-focused) {
+  opacity: 0.25;
+}
+.nc-cyberhud.nc-focusing .nc-sys.nc-focused {
+  box-shadow: 0 0 12px var(--nc-cyan-glow, rgba(62, 242, 255, 0.55));
+}
+.nc-pick-dialog .nc-pick em {
+  font-size: 0.85em;
+  opacity: 0.85;
+}
+.nc-pick-dialog .nc-pick em.nc-warn {
+  color: var(--nc-yellow, #f3e600);
+}
+
+/* DM Rin: cybernetic lock-on when a system is highlighted */
+.nc-cyberhud .nc-sys {
+  position: relative;
+  transition: opacity 0.3s, filter 0.3s;
+}
+.nc-cyberhud.nc-focusing .nc-sys:not(.nc-focused) {
+  opacity: 0.22;
+  filter: grayscale(0.85) blur(0.6px);
+}
+.nc-cyberhud .nc-sys.nc-focused {
+  z-index: 3;
+  background: linear-gradient(90deg, rgba(62, 242, 255, 0.1), rgba(62, 242, 255, 0.02) 60%, transparent);
+}
+/* corner brackets that snap in */
+.nc-cyberhud .nc-sys.nc-focused::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  pointer-events: none;
+  --c: var(--nc-cyan, #3ef2ff);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 12px 2px,
+    linear-gradient(var(--c), var(--c)) top left / 2px 12px,
+    linear-gradient(var(--c), var(--c)) top right / 12px 2px,
+    linear-gradient(var(--c), var(--c)) top right / 2px 12px,
+    linear-gradient(var(--c), var(--c)) bottom left / 12px 2px,
+    linear-gradient(var(--c), var(--c)) bottom left / 2px 12px,
+    linear-gradient(var(--c), var(--c)) bottom right / 12px 2px,
+    linear-gradient(var(--c), var(--c)) bottom right / 2px 12px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 4px var(--c));
+  animation: nc-bracket-breathe 1.8s ease-in-out infinite;
+}
+.nc-cyberhud .nc-sys.nc-lock::before {
+  animation: nc-bracket-lock 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both, nc-bracket-breathe 1.8s ease-in-out 0.45s infinite;
+}
+/* scan line running through the panel */
+.nc-cyberhud .nc-sys.nc-focused::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  height: 2px;
+  top: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--nc-cyan, #3ef2ff), transparent);
+  box-shadow: 0 0 10px var(--nc-cyan, #3ef2ff);
+  animation: nc-panel-scan 1.6s linear infinite;
+}
+.nc-cyberhud .nc-sys.nc-lock {
+  animation: nc-panel-glitch 0.4s steps(2) both;
+}
+.nc-cyberhud .nc-total.nc-lock {
+  animation: nc-panel-glitch 0.4s steps(2) both;
+}
+.nc-cyberhud .nc-sys.nc-focused .nc-sys-label {
+  color: var(--nc-cyan, #3ef2ff);
+  text-shadow: 0 0 10px rgba(62, 242, 255, 0.8);
+}
+.nc-links .nc-link.nc-link-on {
+  stroke: var(--nc-cyan, #3ef2ff);
+  stroke-width: 2;
+  stroke-opacity: 1;
+  stroke-dasharray: 6 4;
+  filter: drop-shadow(0 0 3px #3ef2ff);
+  animation: nc-dash 0.5s linear infinite;
+}
+.nc-links .nc-link-dot.nc-link-on {
+  fill: #fff;
+}
+.nc-links .nc-reticle {
+  fill: none;
+  stroke: var(--nc-cyan, #3ef2ff);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 3px #3ef2ff);
+}
+.nc-links .nc-reticle circle:first-child {
+  stroke-dasharray: 10 7;
+  animation: nc-reticle-spin 2.4s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.nc-links .nc-reticle .nc-reticle-in {
+  animation: nc-reticle-ping 1.2s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes nc-bracket-lock {
+  from { inset: -26px; opacity: 0; }
+  to { inset: -5px; opacity: 1; }
+}
+@keyframes nc-bracket-breathe {
+  50% { inset: -8px; }
+}
+@keyframes nc-panel-scan {
+  from { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  to { top: 100%; opacity: 0; }
+}
+@keyframes nc-panel-glitch {
+  0% { transform: translateX(-3px); clip-path: inset(0 0 60% 0); filter: hue-rotate(90deg); }
+  33% { transform: translateX(3px); clip-path: inset(40% 0 0 0); }
+  66% { transform: translateX(-1px); clip-path: inset(0); filter: none; }
+  100% { transform: none; clip-path: none; }
+}
+@keyframes nc-reticle-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes nc-reticle-ping {
+  from { transform: scale(0.6); opacity: 1; }
+  to { transform: scale(2.2); opacity: 0; }
+}

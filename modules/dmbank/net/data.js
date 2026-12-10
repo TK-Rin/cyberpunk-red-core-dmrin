@@ -11,7 +11,7 @@ export const ICE = {
   liche: { name: "Liche", cls: "antipersonnel", per: 8, spd: 2, atk: 6, def: 2, rez: 25, cost: 500, icon: "fa-skull", dmg: "", effect: "INT, REF and DEX lowered by 1d6 for 1 hour (minimum 1). Psychosomatic." },
   raven: { name: "Raven", cls: "antipersonnel", per: 6, spd: 4, atk: 4, def: 2, rez: 15, cost: 50, icon: "fa-crow", dmg: "1d6", effect: "Derezzes one random rezzed Defender, then 1d6 brain damage." },
   scorpion: { name: "Scorpion", cls: "antipersonnel", per: 2, spd: 6, atk: 2, def: 2, rez: 15, cost: 100, icon: "fa-spider", dmg: "", effect: "MOVE lowered by 1d6 for 1 hour (minimum 1). Psychosomatic." },
-  skunk: { name: "Skunk", cls: "antipersonnel", per: 2, spd: 4, atk: 4, def: 2, rez: 10, cost: 100, icon: "fa-wind", dmg: "", effect: "While it stays rezzed, Slide checks are at -2 (stacks with every Skunk)." },
+  skunk: { name: "Skunk", cls: "antipersonnel", per: 2, spd: 4, atk: 4, def: 2, rez: 10, cost: 500, icon: "fa-wind", dmg: "", effect: "While it stays rezzed, Slide checks are at -2 (stacks with every Skunk)." },
   wisp: { name: "Wisp", cls: "antipersonnel", per: 4, spd: 4, atk: 4, def: 2, rez: 15, cost: 50, icon: "fa-ghost", dmg: "1d6", effect: "1d6 brain damage. NET Actions on your next Turn -1 (minimum 2)." },
   dragon: { name: "Dragon", cls: "antiprogram", per: 6, spd: 4, atk: 6, def: 6, rez: 30, cost: 1000, icon: "fa-dragon", dmg: "6d6", effect: "6d6 REZ damage to a rezzed Program. If it drops to 0 the Program is Destroyed." },
   killer: { name: "Killer", cls: "antiprogram", per: 4, spd: 8, atk: 6, def: 2, rez: 20, cost: 500, icon: "fa-crosshairs", dmg: "4d6", effect: "4d6 REZ damage to a rezzed Program. If it drops to 0 the Program is Destroyed." },

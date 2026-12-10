@@ -161,7 +161,7 @@
 }
 .nc-skills li.item:hover .rollable::before {
   content: "\f522";
-  font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free";
+  font-family: "Font Awesome 7 Pro", "Font Awesome 6 Pro", "Font Awesome 6 Free";
   font-weight: 900;
   margin-right: 4px;
   font-size: 0.7rem;

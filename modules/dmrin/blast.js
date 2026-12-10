@@ -5,10 +5,12 @@
  * Region and selects every token inside, so the card's normal "apply damage to selected" does the rest.
  * Targets with REF 8+ may dodge by beating the attack Check (listed in the chat card).
  */
-import { SCOPE, FLAG, esc, rinSetting, postCard } from "./util.js";
+import { SCOPE, FLAG, esc, rinSetting, postCard, DialogV2 } from "./util.js";
 
 const EXPLOSIVE = ["grenade", "rocket"];
 const BLAST_METERS = 10;
+// House ruling (user's choice 2026-12-07): tokens more than 5 m above or below the blast aren't caught.
+const BLAST_HEIGHT_METERS = 5;
 
 /** Ask the user to click a point on the canvas. */
 function pickPoint() {
@@ -32,16 +34,38 @@ function pickPoint() {
   });
 }
 
-function blastCentre(card) {
+function blastToken(card) {
   const ids = [...card.querySelectorAll('[data-action="applyDamage"][data-scope="local"][data-token-id]')].map((a) => a.dataset.tokenId);
   const fromCard = ids.map((id) => canvas.tokens.get(id)).find(Boolean);
-  const token = fromCard ?? [...game.user.targets][0];
-  return token ? token.center : null;
+  return fromCard ?? [...game.user.targets][0] ?? null;
 }
 
 export async function placeBlast(card) {
   if (!canvas.scene) return;
-  let centre = blastCentre(card);
+  const centreToken = blastToken(card);
+  let centre = centreToken?.center ?? null;
+  if (centre) {
+    // Core p.174: on a miss the GM decides where in the 10 x 10 m square around the target it landed.
+    const hit = await DialogV2().wait({
+      window: { title: "Blast" },
+      content: `<p>Did the explosive hit its intended target (${esc(centreToken.name)})?</p>`,
+      buttons: [
+        { action: "hit", label: "Hit: centre on the target", default: true },
+        { action: "miss", label: "Missed: pick where it landed" },
+      ],
+      rejectClose: false,
+    });
+    if (!hit) return;
+    if (hit === "miss") {
+      const half = (BLAST_METERS / 2 / canvas.scene.grid.distance) * canvas.scene.grid.size;
+      const spot = await pickPoint();
+      if (!spot) return;
+      if (Math.abs(spot.x - centre.x) > half || Math.abs(spot.y - centre.y) > half) {
+        ui.notifications.warn("A miss lands inside the 10 x 10 m square around the target; using the nearest point in it.");
+      }
+      centre = { x: Math.min(centre.x + half, Math.max(centre.x - half, spot.x)), y: Math.min(centre.y + half, Math.max(centre.y - half, spot.y)) };
+    }
+  }
   if (!centre) centre = await pickPoint();
   if (!centre) return;
   const c = canvas.grid.getCenterPoint(centre);
@@ -57,9 +81,15 @@ export async function placeBlast(card) {
   ]);
   if (!region) return;
 
-  const inside = canvas.tokens.placeables.filter((t) =>
+  // Blast height: elevation is in scene units; the blast sits at the target token's elevation (or 0).
+  const metresPerUnit = /ft|feet/i.test(canvas.scene.grid.units ?? "") ? 0.3048 : 1;
+  const blastElev = centreToken?.document.elevation ?? 0;
+  const maxGap = BLAST_HEIGHT_METERS / metresPerUnit;
+  const inArea = canvas.tokens.placeables.filter((t) =>
     region.testPoint({ x: t.center.x, y: t.center.y, elevation: t.document.elevation ?? 0 })
   );
+  const inside = inArea.filter((t) => Math.abs((t.document.elevation ?? 0) - blastElev) <= maxGap);
+  const outOfReach = inArea.filter((t) => !inside.includes(t));
   canvas.tokens.releaseAll();
   inside.forEach((t) => t.control({ releaseOthers: false }));
 
@@ -68,6 +98,7 @@ export async function placeBlast(card) {
   postCard(
     "Blast area",
     `<p><b>${inside.length}</b> token(s) in the 10 x 10 m area: ${list}. They are now <b>selected</b>: use the damage card's lightning button to apply the damage to all of them (one roll).</p>
+     ${outOfReach.length ? `<p>More than ${BLAST_HEIGHT_METERS} m above or below the blast, not caught: ${outOfReach.map((t) => esc(t.name)).join(", ")}.</p>` : ""}
      ${dodgers.length ? `<p>REF 8+ may dodge by beating the attack Check: ${dodgers.map((t) => esc(t.name)).join(", ")}. Deselect anyone who dodges first.</p>` : ""}
      <p>Cover the blast can't destroy protects whoever is behind it; use the COVER button on the damage card.</p>
      <p><a class="dmrin-clear-blast" data-region-uuid="${region.uuid}"><i class="fas fa-eraser"></i> Remove the blast area</a></p>`,

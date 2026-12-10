@@ -148,6 +148,23 @@ async function synthesize(actor, role, event) {
   );
 }
 
+// Core p.150: Speedheal and Stim once per day, Surge once per week, one Antibiotic at a time.
+const DOSE_COOLDOWN = { Speedheal: 1, Stim: 1, Surge: 7 };
+
+/** Why the target can't benefit from this dose right now, or null. */
+function doseBlocked(target, drug) {
+  const now = game.time.worldTime;
+  if (drug === "Antibiotic") {
+    const until = Number(target.getFlag(SCOPE(), `${FLAG}.antibioticUntil`) ?? 0);
+    return until > now ? `${target.name} is already on Antibiotic (one at a time).` : null;
+  }
+  const days = DOSE_COOLDOWN[drug];
+  if (!days) return null;
+  const last = target.getFlag(SCOPE(), `${FLAG}.lastDose`)?.[drug];
+  if (last === undefined || last === null) return null;
+  return now - Number(last) < days * DAY ? `${target.name} already had ${drug} ${days === 1 ? "today" : "this week"} (once per ${days === 1 ? "day" : "week"}).` : null;
+}
+
 async function giveDose(actor) {
   const have = doses(actor);
   const available = Object.entries(have).filter(([, n]) => n > 0);
@@ -164,6 +181,8 @@ async function giveDose(actor) {
     rejectClose: false,
   });
   if (!drug || drug === "cancel") return;
+  const blocked = doseBlocked(target, drug);
+  if (blocked) return ui.notifications.warn(`${blocked} The dose isn't used. (Advance game time to reset.)`);
   await actor.setFlag(SCOPE(), `${FLAG}.doses`, { ...have, [drug]: have[drug] - 1 });
   if (target.isOwner) await applyDose({ targetUuid: target.uuid, drug, by: actor.name });
   else await asGM("dose", { targetUuid: target.uuid, drug, by: actor.name });
@@ -174,6 +193,7 @@ async function applyDose({ targetUuid, drug, by }) {
   const target = await fromUuid(targetUuid);
   if (!target) return;
   let result = esc(PHARMA[drug]);
+  if (DOSE_COOLDOWN[drug]) await target.setFlag(SCOPE(), `${FLAG}.lastDose`, { ...(target.getFlag(SCOPE(), `${FLAG}.lastDose`) ?? {}), [drug]: game.time.worldTime });
   if (drug === "Speedheal") {
     const { hp } = target.system.derivedStats;
     if (hp.value < 1) result = "No effect: Speedheal doesn't work on a Mortally Wounded target.";

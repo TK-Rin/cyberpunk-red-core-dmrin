@@ -101,10 +101,13 @@ html[data-cpr-theme="nightcity"] .window-app.sheet .window-header .nc-readout b 
 
 /* the form tilts with the mouse (variables set by script) */
 html[data-cpr-theme="nightcity"] .window-app.sheet .window-content > form {
-  transform-style: preserve-3d;
   transform: rotateX(var(--nc-tilt-x, 0deg)) rotateY(var(--nc-tilt-y, 0deg));
   transition: transform 0.25s ease-out;
-  will-change: transform;
+}
+/* DM Rin: a tilted (3D) form makes Chrome drop wheel events on inner scroll lists, so go flat while scrolling */
+html[data-cpr-theme="nightcity"] .window-app.sheet .window-content > form.nc-flat {
+  transform: none;
+  transition: none;
 }
 
 /* --- panels ---------------------------------------------------------- */
@@ -492,4 +495,24 @@ html[data-cpr-theme="nightcity"] .actor-sheet .weapon-grid .text-pill {
 }
 body:not(.nc-wrap) .item-sheet .item-description-section {
   overflow-x: auto;
+}
+
+/* DM Rin: item sheets had no scroller (the window content is overflow: hidden for the 3D tilt),
+   so long Settings tabs were cut off. The header stays put and the bottom pane scrolls. */
+html[data-cpr-theme="nightcity"] .window-app.sheet .window-content > form.item-sheet {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+html[data-cpr-theme="nightcity"] .window-app.sheet .window-content > form.item-sheet > .item-bottom-pane {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+html[data-cpr-theme="nightcity"] .window-app.sheet form.item-sheet .item-bottom-content-section {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }

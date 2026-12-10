@@ -273,6 +273,7 @@ function render() {
   placeHud();
   if (!actor) {
     S.el.innerHTML = `<div class="ch-empty"><i class="fas fa-crosshairs"></i> ${esc(T("Select your token to load your combat HUD"))}</div>`;
+    S.lastHtml = null;
     clearRings();
     return;
   }
@@ -348,7 +349,7 @@ function render() {
     gun = `<div class="ch-gun none"><span class="ch-hint">${esc(T("Pick a weapon to aim"))}</span></div>`;
   }
 
-  S.el.innerHTML = `
+  const html = `
     ${healthBar(actor)}
     <div class="ch-strip">
       ${gun}
@@ -363,6 +364,11 @@ function render() {
         ${slot("luck", null, null, "LUCK", { icon: "fa-clover", badge: S.luck ? `+${S.luck}` : num(luck.value), cls: S.luck ? "luck-on" : "", round: true, tip: `${T("LUCK")} ${num(luck.value)}/${num(luck.max)} — ${T("Click: spend 1 LUCK on the next roll. Right-click: take it back.")}` })}
       </div>
     </div>`;
+  // DM Rin: only rewrite the HUD when it changed; a rewrite between press and release loses the click.
+  if (S.lastHtml !== html || !S.el.firstElementChild) {
+    S.el.innerHTML = html;
+    S.lastHtml = html;
+  }
   const key = weapon ? tableKeyFor(weapon, S.rangeOverride[weapon.id]) : null;
   if (rings && weapon?.system.isRanged && key && mode !== "suppressive") drawRings(hudToken(actor), key);
   else clearRings();
@@ -638,8 +644,8 @@ async function attack(point, targetToken) {
   if (mode === "aimed") {
     meta.note = {
       head: T("Aimed at the head: damage that gets through armor is doubled."),
-      hand: T("Aimed at a held item: the target drops it."),
-      leg: T("Aimed at a leg: the target is knocked prone."),
+      hand: T("Aimed at a held item: if any damage gets through body armor, the target drops one held item of your choice."),
+      leg: T("Aimed at a leg: if any damage gets through body armor, the target gets the Broken Leg Critical Injury."),
     }[S.aimSpot];
   }
   const maxMult = ws.weaponType === "assaultRifle" ? 4 : 3;

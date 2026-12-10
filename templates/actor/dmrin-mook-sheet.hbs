@@ -1,0 +1,76 @@
+{{!-- DM Rin: simple mook sheet. Left: portrait, stats, HP. Right: COMBAT first, then the PC panes and FIGHT. --}}
+<form>
+  <div class="actor-sheet character dmrin-mook dmrin-mook-simple">
+    {{> "systems/cyberpunk-red-core-dmrin/templates/actor/character/cpr-left-pane.hbs"}}
+    <div class="right-pane">
+      <div class="right-tabs-section text-normal">
+        <nav class="navtabs-right cpr-tabs nav" data-group="primary">
+          <div class="tab-pink-underlay"><a class="tab-label text-semi tab-indent" data-tab="combat">COMBAT</a></div>
+          <div class="tab-pink-underlay"><a class="skills-tab tab-label text-semi tab-indent" data-tab="skills">{{localize "CPR.characterSheet.rightPane.skills.title"}}</a></div>
+          <div class="tab-pink-underlay"><a class="gear-tab tab-label text-semi tab-indent" data-tab="gear">{{localize "CPR.global.itemTypes.gear"}}</a></div>
+          <div class="tab-pink-underlay"><a class="cyberware-tab tab-label text-semi tab-indent" data-tab="cyberware">{{localize "CPR.characterSheet.rightPane.cyber.title"}}</a></div>
+          <div class="tab-pink-underlay"><a class="effects-tab tab-label text-semi tab-indent" data-tab="effects">{{localize "CPR.characterSheet.rightPane.effects.title"}}</a></div>
+          <div class="tab-pink-underlay"><a class="tab-label text-semi tab-indent" data-tab="fight">{{localize "CPR.characterSheet.bottomPane.fight.title"}}</a></div>
+        </nav>
+      </div>
+      <div class="right-content-section">
+        <div class="tab combat-tab" data-group="primary" data-tab="combat">
+          <div class="dmrin-cb">
+            <div class="dmrin-cb-col">
+              <div class="dmrin-cb-head"><i class="fas fa-crosshairs"></i> WEAPONS</div>
+              {{#each dmrinCombat.weapons as |w|}}
+                <div class="dmrin-cb-weapon item" data-item-id="{{w.id}}">
+                  <img src="{{w.img}}" alt="">
+                  <div class="dmrin-cb-wname"><b>{{w.name}}</b><small>{{w.skill}} · {{w.damage}} · ROF {{w.rof}}{{#if w.mag}} · {{w.ammo}}/{{w.mag}}{{/if}}</small></div>
+                  <a class="rollable dmrin-cb-btn atk" data-roll-type="attack" data-item-id="{{w.id}}" data-tooltip="Attack (fire mode from the FIGHT tab)"><i class="fas fa-hand-fist"></i> ATTACK</a>
+                  <a class="rollable dmrin-cb-btn dmg" data-roll-type="damage" data-item-id="{{w.id}}" data-damage="{{w.damage}}" data-tooltip="Roll damage"><i class="fas fa-droplet"></i> {{w.damage}}</a>
+                </div>
+              {{else}}
+                <div class="dmrin-cb-none">No weapons.</div>
+              {{/each}}
+              <div class="dmrin-cb-head"><i class="fas fa-shield-halved"></i> ARMOR</div>
+              <div class="dmrin-cb-armor">
+                <span>HEAD <b>{{dmrinCombat.armor.head}}</b></span>
+                <span>BODY <b>{{dmrinCombat.armor.body}}</b></span>
+                {{#if dmrinCombat.armor.shield}}<span>SHIELD <b>{{dmrinCombat.armor.shield}}</b></span>{{/if}}
+              </div>
+            </div>
+            <div class="dmrin-cb-col">
+              <div class="dmrin-cb-head"><i class="fas fa-dice-d20"></i> SKILLS <small>(click to roll · base = STAT + level)</small></div>
+              <div class="dmrin-cb-skills">
+                {{#each dmrinCombat.skills as |s|}}
+                  <a class="rollable dmrin-cb-skill item" data-roll-type="skill" data-roll-title="{{s.name}}" data-item-id="{{s.id}}" data-tooltip="{{s.stat}} {{s.statValue}} + level {{s.level}}">{{s.name}} <b>{{s.base}}</b></a>
+                {{else}}
+                  <div class="dmrin-cb-none">No trained skills.</div>
+                {{/each}}
+              </div>
+              <details class="dmrin-cb-fold" {{#if dmrinCombat.crits.length}}open{{/if}}>
+                <summary><i class="fas fa-user-injured"></i> CRITICAL INJURIES ({{dmrinCombat.crits.length}})</summary>
+                {{#each dmrinCombat.crits as |c|}}<div class="dmrin-cb-row item" data-item-id="{{c.id}}">{{c.name}}</div>{{else}}<div class="dmrin-cb-none">None.</div>{{/each}}
+              </details>
+              <details class="dmrin-cb-fold">
+                <summary><i class="fas fa-box-open"></i> GEAR ({{dmrinCombat.gear.length}})</summary>
+                {{#each dmrinCombat.gear as |g|}}<div class="dmrin-cb-row">{{g}}</div>{{else}}<div class="dmrin-cb-none">None.</div>{{/each}}
+              </details>
+            </div>
+          </div>
+        </div>
+        <div class="tab skills-tab" data-group="primary" data-tab="skills">
+          {{> "systems/cyberpunk-red-core-dmrin/templates/actor/character/right-pane/cpr-skills.hbs"}}
+        </div>
+        <div class="tab gear-tab" data-group="primary" data-tab="gear">
+          {{> "systems/cyberpunk-red-core-dmrin/templates/actor/character/right-pane/cpr-gear.hbs"}}
+        </div>
+        <div class="tab cyberware-tab" data-group="primary" data-tab="cyberware">
+          {{> "systems/cyberpunk-red-core-dmrin/templates/actor/character/right-pane/cpr-cyberware.hbs"}}
+        </div>
+        <div class="tab effects-tab" data-group="primary" data-tab="effects">
+          {{> "systems/cyberpunk-red-core-dmrin/templates/actor/character/right-pane/cpr-effects.hbs"}}
+        </div>
+        <div class="tab fight-tab" data-group="primary" data-tab="fight">
+          {{> "systems/cyberpunk-red-core-dmrin/templates/actor/character/bottom-pane/cpr-fight-tab.hbs"}}
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

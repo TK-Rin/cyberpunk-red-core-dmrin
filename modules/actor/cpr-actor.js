@@ -12,6 +12,7 @@ import TextUtils from "../utils/TextUtils.js";
 import CPRMod from "../rolls/cpr-modifiers.js";
 import CPRDialog from "../dialog/cpr-dialog-application.js";
 import Container from "../item/mixins/cpr-container.js";
+import { isWorn, inWornHousing, allowCyberwareIn } from "../dmrin/worn.js";
 
 /**
  * CPRActor contains common code between mooks and characters (NPCs and players).
@@ -449,7 +450,7 @@ export default class CPRActor extends Actor {
    * @param {String} itemId - the ItemId of the cyberware to be added
    * @returns {Boolean} - Whether the installation was successful or not
    */
-  async installCyberware(itemId) {
+  async installCyberware(itemId, { foundationId = null } = {}) {
     const item = this.getOwnedItem(itemId);
 
     const baseCompatibleFoundationalCyberware = this.itemTypes.cyberware.filter(
@@ -528,8 +529,15 @@ export default class CPRActor extends Actor {
         item,
         foundationalCyberware: compatibleTargetCyberware,
         // If the cyberware being installed is foundational, the array will be empty, thus the optional chaining.
-        foundationalId: compatibleTargetCyberware[0]?._id,
-        humanityLossType: "rolled",
+        // DM Rin: the body scan passes the foundation of the slot that was clicked (e.g. the left arm).
+        foundationalId:
+          compatibleTargetCyberware.find((c) => c._id === foundationId)?._id ??
+          compatibleTargetCyberware[0]?._id,
+        // DM Rin: worn housings and their options default to no Humanity Loss.
+        humanityLossType:
+          isWorn(item) || inWornHousing(this.getOwnedItem(foundationId))
+            ? "none"
+            : "rolled",
         humanityLossSelectOptions,
       },
       // Set the options for the dialog.
@@ -553,6 +561,10 @@ export default class CPRActor extends Actor {
     const target = item.system.isFoundational
       ? this
       : this.getOwnedItem(formData.foundationalId);
+
+    // DM Rin: worn housings (Battleglove, Smart Gloves) take Cyberarm options. Their Humanity Loss
+    // defaults to "none" in the dialog above, but a Roll or Static loss the user picks is applied.
+    if (target !== this) await allowCyberwareIn(target);
 
     const installationSuccess = await target.installItems([item]);
     if (installationSuccess)
@@ -1378,18 +1390,18 @@ export default class CPRActor extends Actor {
 
     // const armors = this.getEquippedArmors(location);
     const shields = this.getEquippedArmors("shield");
-    // Determine the highest value of all the equipped armors in the specific location
-    await armors.forEach(async (a) => {
-      if (location !== "head" && location !== "body") {
-        return;
+    // Determine the highest value of all the equipped armors in the specific location.
+    // A for...of loop so every await finishes before the damage is worked out
+    // (forEach with an async callback doesn't wait).
+    if (location === "head" || location === "body") {
+      for (const a of armors) {
+        // eslint-disable-next-line no-await-in-loop
+        const newValue = await CPRActorUtils.calculateArmorSP(a, location, true);
+        if (newValue > armorData.value) {
+          armorData.value = newValue;
+        }
       }
-
-      const newValue = await CPRActorUtils.calculateArmorSP(a, location, true);
-
-      if (newValue > armorData.value) {
-        armorData.value = newValue;
-      }
-    });
+    }
 
     // Check if weapon can ignore armor under set SP for weapon
     if (armorData.value < ignoreBelowSP) {
@@ -1571,18 +1583,18 @@ export default class CPRActor extends Actor {
     let currentArmorValue;
     switch (location) {
       case "head": {
-        await armorList.forEach(async (a) => {
-          const cprArmorData = a.system;
+        // for...of (not forEach with an async callback) so the update list is
+        // filled before it is saved; write the new ablation as a plain update.
+        for (const a of armorList) {
+          // eslint-disable-next-line no-await-in-loop
           const armorSp = await CPRActorUtils.calculateArmorSP(a, "head");
-          cprArmorData.headLocation.ablation =
+          const current = Number(a.system.headLocation.ablation) || 0;
+          const next =
             ablation < 0
-              ? Math.max(cprArmorData.headLocation.ablation + ablation, 0)
-              : Math.min(
-                  cprArmorData.headLocation.ablation + ablation,
-                  armorSp
-                );
-          updateList.push({ _id: a.id, ...SystemUtils.SystemChanges(a) });
-        });
+              ? Math.max(current + ablation, 0)
+              : Math.min(current + ablation, armorSp);
+          updateList.push({ _id: a.id, "system.headLocation.ablation": next });
+        }
         await this.updateEmbeddedDocuments("Item", updateList);
         // Update actor external data as head armor is ablated:
         currentArmorValue =
@@ -1601,18 +1613,16 @@ export default class CPRActor extends Actor {
         break;
       }
       case "body": {
-        await armorList.forEach(async (a) => {
-          const cprArmorData = a.system;
+        for (const a of armorList) {
+          // eslint-disable-next-line no-await-in-loop
           const armorSp = await CPRActorUtils.calculateArmorSP(a, "body");
-          cprArmorData.bodyLocation.ablation =
+          const current = Number(a.system.bodyLocation.ablation) || 0;
+          const next =
             ablation < 0
-              ? Math.max(cprArmorData.bodyLocation.ablation + ablation, 0)
-              : Math.min(
-                  cprArmorData.bodyLocation.ablation + ablation,
-                  armorSp
-                );
-          updateList.push({ _id: a.id, ...SystemUtils.SystemChanges(a) });
-        });
+              ? Math.max(current + ablation, 0)
+              : Math.min(current + ablation, armorSp);
+          updateList.push({ _id: a.id, "system.bodyLocation.ablation": next });
+        }
         await this.updateEmbeddedDocuments("Item", updateList);
         // Update actor external data as body armor is ablated:
         currentArmorValue =
@@ -1751,8 +1761,9 @@ export default class CPRActor extends Actor {
     const cprData = this.system;
     const { stats } = cprData;
     let cyberwarePenalty = 0;
+    // DM Rin: cyberware in a worn housing (Battleglove, Smart Glove) isn't implanted.
     const installedCyberware = this.itemTypes.cyberware.filter(
-      (cw) => cw.system.isInstalledInActor
+      (cw) => cw.system.isInstalledInActor && !inWornHousing(cw)
     );
     installedCyberware.forEach((cyberware) => {
       if (cyberware.system.type === "borgware") {

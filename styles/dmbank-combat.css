@@ -341,9 +341,12 @@ body.dmb-aiming #board { cursor: crosshair !important; }
 #dmb-chud .ch-ammo.melee b { font-size: 24px; }
 #dmb-chud .ch-gun.low .ch-ammo b { color: var(--c-yellow); text-shadow: 0 0 8px rgba(246, 233, 58, 0.6); }
 #dmb-chud .ch-gun.dry .ch-ammo b { animation: ch-blink 0.8s steps(2) infinite; }
-#dmb-chud .ch-gun-foot { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
-#dmb-chud .ch-modes { display: flex; gap: 2px; }
-#dmb-chud .ch-modes a { min-width: 18px; padding: 0 4px; text-align: center; font-family: var(--c-hud); font-size: 10px; line-height: 15px; color: var(--c-red); box-shadow: inset 0 0 0 1px var(--c-red-dim); text-shadow: none; }
+#dmb-chud .ch-gun-foot { display: flex; align-items: center; gap: 8px; margin-top: 4px; position: relative; z-index: 2; }
+/* DM Rin: the gun picture overflowed onto the mode buttons and ate their clicks */
+#dmb-chud .ch-sil { overflow: hidden; }
+#dmb-chud .ch-modes { display: flex; gap: 4px; flex-wrap: wrap; }
+/* DM Rin: bigger fire-mode buttons (they were 18 x 15 px and hard to hit) */
+#dmb-chud .ch-modes a { min-width: 34px; padding: 0 8px; text-align: center; font-family: var(--c-hud); font-size: 12px; line-height: 24px; letter-spacing: 1px; color: var(--c-red); box-shadow: inset 0 0 0 1px var(--c-red-dim); text-shadow: none; user-select: none; }
 #dmb-chud .ch-modes a:hover { box-shadow: inset 0 0 0 1px var(--c-red); }
 #dmb-chud .ch-modes a.on { color: #1a0206; background: var(--c-red); box-shadow: 0 0 8px var(--c-red); }
 #dmb-chud .ch-fire { display: inline-flex; align-items: center; gap: 5px; padding: 0 12px; border-radius: 999px; font-family: var(--c-hud); font-size: 10px; line-height: 16px; letter-spacing: 2px; color: var(--c-red-hot); box-shadow: inset 0 0 0 1px var(--c-red); }
