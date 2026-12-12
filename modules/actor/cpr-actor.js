@@ -453,6 +453,19 @@ export default class CPRActor extends Actor {
   async installCyberware(itemId, { foundationId = null } = {}) {
     const item = this.getOwnedItem(itemId);
 
+    // DM Rin: a Fashionware / Internal / External 7-slot core item installed straight in the actor
+    // is a foundation even if its Foundational flag was lost (old item sheet bug); repair the flag.
+    const slotTypes = ["fashionware", "cyberwareInternal", "cyberwareExternal"];
+    const lostFlag = (cw) =>
+      !cw.system.isFoundational &&
+      slotTypes.includes(cw.system.type) &&
+      cw.system.installedIn?.[0] === this.id &&
+      Number(cw.system.installedItems?.slots) >= 7;
+    for (const cw of this.itemTypes.cyberware) {
+      if (cw.system.isInstalled && cw.system.type === item.system.type && lostFlag(cw)) {
+        await cw.update({ "system.isFoundational": true });
+      }
+    }
     const baseCompatibleFoundationalCyberware = this.itemTypes.cyberware.filter(
       (cw) =>
         cw.system.isInstalled &&

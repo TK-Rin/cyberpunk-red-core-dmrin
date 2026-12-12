@@ -73,10 +73,13 @@ export default class CPRItem extends Item {
    */
   update(data, options = {}) {
     const cprData = data;
+    // DM Rin: only when the type is changed. The item sheet always sends system.type, so saving
+    // the 7-slot Fashionware / Internal / External core items wiped their Foundational flag.
     if (
-      data["system.type"] === "cyberwareInternal" ||
-      data["system.type"] === "cyberwareExternal" ||
-      data["system.type"] === "fashionware"
+      data["system.type"] !== this.system.type &&
+      (data["system.type"] === "cyberwareInternal" ||
+        data["system.type"] === "cyberwareExternal" ||
+        data["system.type"] === "fashionware")
     ) {
       cprData["system.isFoundational"] = false;
     }
